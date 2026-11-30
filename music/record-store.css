@@ -275,11 +275,11 @@ html[lang="en"] .store-sign text { font-size:101px; letter-spacing:-3px; }
 html[lang="en"] .sleeve-lettering { overflow-wrap:normal; }
 html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 
-/* A shared printed-sleeve system keeps every title in the same reserved area. */
+/* Keep the original framing and shade the print where the title sits. */
 .record-store .sleeve-cover {
   container-type:inline-size;
-  background:#e9dfc9;
-  border:1px solid #c9b898;
+  background:#38271d;
+  border:1px solid #c9b89880;
 }
 .record-store .sleeve-cover::after {
   border:1px solid #ffffff45;
@@ -288,20 +288,20 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 }
 .sleeve-graphic {
   position:absolute;
-  inset:36% 0 0;
+  inset:0;
   overflow:hidden;
   background:#38271d;
 }
 .sleeve-graphic img {
   inset:0;
-  object-position:center 57%;
+  object-fit:contain;
   filter:saturate(.83) sepia(.11);
 }
 .sleeve-graphic:has(img)::after {
   content:'';
   position:absolute;
   inset:0;
-  background:linear-gradient(180deg,#bb823c19,transparent 34%,#21100939);
+  background:linear-gradient(180deg,#1b110cd9 0%,#1b110c99 30%,transparent 55%);
 }
 .cover-rings { --sleeve-tone:#58371e; --record-label:#d6a367; }
 .cover-waves { --sleeve-tone:#54232b; --record-label:#b8655b; }
@@ -313,9 +313,9 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 .sleeve-graphic[class*=" cover-"]::before, .cover-swatch::before {
   content:'';
   position:absolute;
-  width:68%;
+  width:64%;
   aspect-ratio:1;
-  top:57%;
+  top:65%;
   left:50%;
   transform:translate(-50%,-50%);
   border-radius:50%;
@@ -337,9 +337,9 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
   font-weight:400;
   font-size:clamp(10px,11cqw,34px);
   line-height:1.06;
-  color:#282725;
+  color:#fff1d6;
   text-align:left;
-  text-shadow:none;
+  text-shadow:0 1px 3px #24150c;
   transform:none;
   overflow-wrap:normal;
 }
@@ -349,6 +349,4 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 #mixCovers button { min-width:0;padding:5px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:11px; }
 #mixCovers button[aria-pressed="true"] { border-color:var(--gold);outline:1px solid var(--gold); }
 .cover-swatch { display:block;position:relative;overflow:hidden;aspect-ratio:1;margin-bottom:5px;border-radius:3px; }
-.cover-swatch::before { top:72.5%; }
-.cover-swatch::after { content:'';position:absolute;inset:0 0 auto;height:36%;background:#e9dfc9; }
 #mixCount { max-width:110px; }
