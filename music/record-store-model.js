@@ -1,4 +1,4 @@
-import { PACKS } from './catalog.js?v=music-packs-20261120';
+import { PACKS } from './catalog.js?v=music-covers-20261130';
 
 const art = new Map(PACKS.map(pack => [pack.id, pack.art || pack.id]));
 export const recordArt = id => `assets/record-store/cover-${art.get(id) || 'new-wave'}.webp`;
@@ -11,4 +11,9 @@ export function shelfPage(items, page = 0) {
 
 export function selectionPage(items, selected, previous, page) {
   return selected !== previous ? Math.max(0, Math.floor(items.findIndex(item => item.id === selected) / 8)) : shelfPage(items, page).page;
+}
+
+export function coverDesign(id, selected) {
+  const designs = ['rings', 'waves', 'diagonal', 'orbit'];
+  return designs.includes(selected) ? selected : designs[Math.max(0, PACKS.findIndex(pack => pack.id === id)) % designs.length];
 }

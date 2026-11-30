@@ -1,14 +1,14 @@
 import { t, lang } from '../shared/i18n.js?v=ui-20261029';
 import { $, esc, LS, toast, enter, confetti } from '../shared/kit.js';
-import { LENGTHS, POINTS, ARTIST_BONUS, createGame, guess, guessArtist, skip, openStep, surrender, nextRound, replaceBroken, restoreGame } from './game.js?v=music-packs-20261120';
-import { PACKS, localizedPackTitle, combineSuggestions, combineArtistSuggestions, artistIdentity, artistOptions, searchArtistOptions, sameArtist } from './catalog.js?v=music-packs-20261120';
-import { buildMix, relatedInLibrary } from './mix.js?v=music-packs-20261120';
-import { createDeezerClient } from './service.js?v=music-packs-20261120';
+import { LENGTHS, POINTS, ARTIST_BONUS, createGame, guess, guessArtist, skip, openStep, surrender, nextRound, replaceBroken, restoreGame } from './game.js?v=music-covers-20261130';
+import { PACKS, localizedPackTitle, combineSuggestions, combineArtistSuggestions, artistIdentity, artistOptions, searchArtistOptions, sameArtist } from './catalog.js?v=music-covers-20261130';
+import { buildMix, relatedInLibrary } from './mix.js?v=music-covers-20261130';
+import { createDeezerClient } from './service.js?v=music-covers-20261130';
 import { AudioPlayer } from './audio.js?v=music-fixes-20261030';
 import { resultPresentation } from './feedback.js?v=locale-20261029';
 import { createCatalogClient } from './collection.js?v=music-mix-20261112-2';
 import './report.js?v=music-mix-20261112-2';
-import { createMultiplayer } from './multiplayer.js?v=music-packs-20261120';
+import { createMultiplayer } from './multiplayer.js?v=music-covers-20261130';
 
 // shared/i18n handles data-en text; translate attributes without replacing controls.
 if (lang === 'en') for (const attribute of ['aria-label', 'placeholder', 'content']) {
@@ -18,10 +18,14 @@ if (lang === 'en') for (const attribute of ['aria-label', 'placeholder', 'conten
 const stage = $('#stage'), player = new AudioPlayer(), service = createDeezerClient(), catalog = createCatalogClient();
 const stored = LS.get('music.online.settings') || {};
 const savedArtists = LS.get('music.online.mix');
+const mixOptions = LS.get('music.online.mixOptions') || {};
+const mixCovers = ['rings', 'waves', 'diagonal', 'orbit'];
+let mixCover = mixCovers.includes(mixOptions.cover) ? mixOptions.cover : 'rings';
+let mixLimit = 8;
 const validMixArtist = a => Number.isSafeInteger(a?.id) && a.id > 0 && typeof a.name === 'string' && a.name.trim();
 const artistKey = artist => artistIdentity(String(artist.id));
-const makeMixPack = artists => ({ id: 'custom-mix', title: t('Мой набор', 'My mix'), icon: '♫', description: artists.map(a => a.name).join(', '), artists });
-const storedMix = Array.isArray(savedArtists) ? savedArtists.filter(validMixArtist).slice(0, 8) : [];
+const makeMixPack = artists => ({ id: 'custom-mix', title: t('Мой набор', 'My mix'), icon: '♫', description: artists.map(a => a.name).join(', '), artists, cover: mixCover });
+const storedMix = Array.isArray(savedArtists) ? savedArtists.filter(validMixArtist).slice(0, 50) : [];
 let customPack = storedMix.length ? makeMixPack(storedMix) : null;
 const settings = { mode: stored.mode === 'current' ? 'current' : 'hits', answerMode: stored.answerMode === 'artist' ? 'artist' : 'track', pack: PACKS.some(p => p.id === stored.pack) || customPack?.id === stored.pack ? stored.pack : PACKS[0].id, rounds: [5, 10, 20].includes(stored.rounds) ? stored.rounds : 10, volume: Number.isFinite(stored.volume) && stored.volume >= 0 && stored.volume <= 1 ? stored.volume : 0.7 };
 player.setVolume(settings.volume);
@@ -90,7 +94,7 @@ function renderSetup() {
   if (state || multiplayer.active) return;
   $('#exitBtn').hidden = true;
   const pack = currentPack(), packs = [...PACKS, ...(customPack ? [customPack] : [])];
-  const cards = items => items.map((p, index) => `<button class="pack-card ${settings.pack === p.id ? 'selected' : ''}" data-pack="${esc(p.id)}" aria-pressed="${settings.pack === p.id}" style="--sleeve:${index + 1}"><span class="pack-art" aria-hidden="true"><span class="pack-disc"><span class="pack-disc-label"></span></span><span class="pack-sleeve"><span class="pack-art-icon">${p.icon || '♫'}</span><span class="pack-art-title">${esc(p.title)}</span><span class="pack-art-mark">${t("полсекунды", "half a second")}</span></span></span><span class="pack-meta"><b>${esc(p.title)}</b><small>${esc(p.description || t('Популярные треки исполнителя', "Popular tracks by this artist"))}</small></span>${p.curated && !packLoading && packInfo ? `<span class="pack-count">${trackCount(genreCounts[p.id] || 0)}</span>` : ''}<span class="pack-selected" aria-hidden="true">✓</span></button>`).join('');
+  const cards = items => items.map((p, index) => `<button class="pack-card ${settings.pack === p.id ? 'selected' : ''}" data-pack="${esc(p.id)}" data-cover="${esc(p.cover || '')}" aria-pressed="${settings.pack === p.id}" style="--sleeve:${index + 1}"><span class="pack-art" aria-hidden="true"><span class="pack-disc"><span class="pack-disc-label"></span></span><span class="pack-sleeve"><span class="pack-art-icon">${p.icon || '♫'}</span><span class="pack-art-title">${esc(p.title)}</span><span class="pack-art-mark">${t("полсекунды", "half a second")}</span></span></span><span class="pack-meta"><b>${esc(p.title)}</b><small>${esc(p.description || t('Популярные треки исполнителя', "Popular tracks by this artist"))}</small></span>${p.curated && !packLoading && packInfo ? `<span class="pack-count">${trackCount(genreCounts[p.id] || 0)}</span>` : ''}<span class="pack-selected" aria-hidden="true">✓</span></button>`).join('');
   const choices = [...new Set([...availableRounds.filter(n => n < 5), 5, 10, 20])];
   stage.dispatchEvent(new Event('music:before-setup'));
   stage.innerHTML = `<section class="music-home"><div class="music-intro"><div><span class="kicker">${t("Музыкальная угадайка для друзей", "A music guessing game for friends")}</span><h1>${t("Полсекунды", "Half a Second")}<i>.</i></h1><p class="sub">${t("Выбирай пластинку. Узнавай трек с первых нот.", "Pick a record. Recognize the song from its first notes.")}</p></div><div class="intro-side"><span class="intro-pulse" aria-hidden="true">♫</span><p>${t("От 0,5 секунды до полного ответа.", "From half a second to the full answer.")}<br>${t("Один экран для всей компании.", "One screen for everyone.")}</p></div></div>
@@ -471,6 +475,9 @@ function renderSummary() {
 
 async function openMix() {
   mixArtists = [...(customPack?.artists || [])];
+  mixLimit = mixArtists.length || 8;
+  $('#mixCount').value = mixLimit;
+  renderMixCovers();
   $('#artistInput').value = '';
   $('#artistDialog').showModal();
   renderMixSelection();
@@ -491,7 +498,7 @@ function renderMixSelection() {
     $('#artistInput').focus();
     $('#artistInput').oninput();
   });
-  $('#mixSave').disabled = !mixArtists.length;
+  $('#mixSave').disabled = mixArtists.length !== mixLimit;
 }
 
 function renderArtistChoices(artists, label) {
@@ -503,12 +510,12 @@ function renderArtistChoices(artists, label) {
     seen.add(key);
     return true;
   }).slice(0, 8);
-  status.textContent = mixArtists.length >= 8 ? t('Выбрано 8 из 8 исполнителей.', '8 of 8 artists selected.') : label;
+  status.textContent = t(`Выбрано ${mixArtists.length} из ${mixLimit}. `, `${mixArtists.length} of ${mixLimit} selected. `) + label;
   host.innerHTML = options.map((artist, i) => {
     const id = artistKey(artist);
     const example = mixLibrary.find(track => artistIdentity(track.artistIds[0]) === id);
     const detail = example?.title || t('Карточка Deezer № ', 'Deezer profile #') + artist.id;
-    return `<button class="artist-result" type="button" data-artist="${i}" ${mixArtists.length >= 8 ? 'disabled' : ''}><b>${esc(artist.name)}</b><small>${esc(detail)}</small></button>`;
+    return `<button class="artist-result" type="button" data-artist="${i}" ${mixArtists.length >= mixLimit ? 'disabled' : ''}><b>${esc(artist.name)}</b><small>${esc(detail)}</small></button>`;
   }).join('');
   host.querySelectorAll('button').forEach(button => button.onclick = () => {
     const { id, name } = options[Number(button.dataset.artist)];
@@ -530,7 +537,7 @@ $('#artistInput').oninput = () => {
     ? fromCatalog(searchArtistOptions(artistOptions(mixLibrary), query))
     : last ? relatedInLibrary(mixLibrary, last.id) : fromCatalog(artistOptions(pool.length ? pool : mixLibrary));
   const visible = renderArtistChoices(local, label);
-  if (query.length === 1 || (!query && !last) || mixArtists.length >= 8) return;
+  if (query.length === 1 || (!query && !last) || mixArtists.length >= mixLimit) return;
   if (!visible) $('#artistStatus').textContent = t('Ищем исполнителей…', 'Searching for artists…');
   artistTimer = setTimeout(async () => {
     const controller = artistController = new AbortController();
@@ -544,10 +551,27 @@ $('#artistInput').oninput = () => {
     }
   }, 300);
 };
+function renderMixCovers() {
+  const labels = [t('Кольца', 'Rings'), t('Волны', 'Waves'), t('Диагонали', 'Diagonals'), t('Орбита', 'Orbit')];
+  $('#mixCovers').innerHTML = mixCovers.map((cover, i) => `<button type="button" data-cover="${cover}" aria-pressed="${mixCover === cover}"><span class="cover-swatch cover-${cover}" aria-hidden="true"></span>${labels[i]}</button>`).join('');
+  $('#mixCovers').querySelectorAll('button').forEach(button => button.onclick = () => {
+    mixCover = button.dataset.cover;
+    renderMixCovers();
+  });
+}
+
+$('#mixCount').onchange = () => {
+  const count = Number($('#mixCount').value);
+  mixLimit = Number.isSafeInteger(count) ? Math.max(mixArtists.length, 1, Math.min(50, count)) : Math.max(mixArtists.length, 8);
+  $('#mixCount').value = mixLimit;
+  renderMixSelection();
+  $('#artistInput').oninput();
+};
 $('#mixSave').onclick = () => {
-  if (!mixArtists.length) return;
+  if (mixArtists.length !== mixLimit) return;
   customPack = makeMixPack(mixArtists);
   LS.set('music.online.mix', mixArtists);
+  LS.set('music.online.mixOptions', { cover: mixCover });
   settings.mode = 'hits';
   $('#artistDialog').close();
   selectPack(customPack, true);

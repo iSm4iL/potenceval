@@ -1,4 +1,4 @@
-import { artistIdentity, artistOptions, normalize } from './catalog.js?v=music-packs-20261120';
+import { artistIdentity, artistOptions, normalize } from './catalog.js?v=music-covers-20261130';
 
 const credits = track => track.artistIds.map(artistIdentity);
 const trackKey = track => `${credits(track)[0]}|${normalize(track.answerKey.slice(track.answerKey.indexOf('|') + 1))}`;

@@ -26,3 +26,11 @@ test('known tracks remain playable when Deezer top tracks fail', async () => {
   assert.deepEqual(result.tracks, library);
   assert.deepEqual(result.failures, ['Offline']);
 });
+
+test('a mix retains ten selected artists and their distinct songs', async () => {
+  const artists = Array.from({ length: 10 }, (_, i) => ({ id: i + 1, name: `Artist ${i + 1}` }));
+  const library = artists.flatMap(a => Array.from({ length: 8 }, (_, i) => song(a.id * 100 + i, [String(a.id)])));
+  const result = await buildMix(artists, library, { loadPack() { throw Error('Library should suffice'); } });
+  assert.equal(result.tracks.length, 80);
+  assert.equal(new Set(result.tracks.flatMap(t => t.artistIds)).size, 10);
+});

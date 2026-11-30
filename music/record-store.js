@@ -1,6 +1,6 @@
 import { t } from '../shared/i18n.js?v=ui-20261029';
 import { esc } from '../shared/kit.js';
-import { recordArt, shelfPage, selectionPage } from './record-store-model.js?v=music-packs-20261120';
+import { coverDesign, shelfPage, selectionPage } from './record-store-model.js?v=music-covers-20261130';
 
 const stage = document.querySelector('#stage');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,7 +53,7 @@ function decorateHome(home) {
     const description = card.querySelector('.pack-meta small').textContent;
     card.setAttribute('aria-label', cardTitle);
     card.title = description;
-    card.innerHTML = `<span class="sleeve-disc" aria-hidden="true"></span><span class="sleeve-cover"><img src="${recordArt(card.dataset.pack)}" alt="" draggable="false"><span class="sleeve-lettering" style="--letter-color:${colors[card.dataset.pack] || '#ffe3c4'}">${esc(cardTitle)}</span><span class="sleeve-mark">${t("Полсекунды · коллекция", "Half a Second · collection")}</span></span><span class="sleeve-chosen" aria-hidden="true">${t("Выбрано ✓", "Selected ✓")}</span>`;
+    card.innerHTML = `<span class="sleeve-disc" aria-hidden="true"></span><span class="sleeve-cover cover-${coverDesign(card.dataset.pack, card.dataset.cover)}" style="--cover-ink:${colors[card.dataset.pack] || '#c99466'}"><span class="sleeve-graphic" aria-hidden="true"></span><span class="sleeve-lettering">${esc(cardTitle)}</span><span class="sleeve-mark">${t("Полсекунды · коллекция", "Half a Second · collection")}</span></span><span class="sleeve-chosen" aria-hidden="true">${t("Выбрано ✓", "Selected ✓")}</span>`;
   });
   let turning = false;
   const grid = shop.querySelector('.sleeve-grid');
@@ -199,5 +199,5 @@ function rotate(now) {
 requestAnimationFrame(rotate);
 
 new MutationObserver(decorate).observe(stage, { childList: true });
-await import('./app.js?v=music-packs-20261120');
+await import('./app.js?v=music-covers-20261130');
 decorate();

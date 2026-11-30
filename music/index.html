@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../shared/fonts/montserrat.css">
 <link rel="stylesheet" href="../shared/style.css?v=montserrat-20261109">
 <link rel="stylesheet" href="style.css?v=music-mix-20261112-2">
-<link rel="stylesheet" href="record-store.css?v=music-editorial-20261110">
+<link rel="stylesheet" href="record-store.css?v=music-covers-20261130">
 <link rel="stylesheet" href="multiplayer.css?v=montserrat-20261109">
 <link rel="stylesheet" href="../shared/club.css?v=montserrat-20261109">
 </head>
@@ -45,7 +45,9 @@
 </dialog>
 
 <dialog class="music-dialog" id="artistDialog" aria-labelledby="artistTitle">
-  <div class="dialog-head"><div><h2 id="artistTitle" data-en="Build a mix">Собери свой набор</h2><p class="sub" data-en="Pick up to eight artists. The game shuffles their songs each time.">Выбери до восьми исполнителей. Игра перемешает их песни для каждой партии.</p></div><button class="dialog-close" data-close="artistDialog" aria-label="Закрыть сборку набора" data-en-aria-label="Close mix builder">×</button></div>
+  <div class="dialog-head"><div><h2 id="artistTitle" data-en="Build a mix">Собери свой набор</h2><p class="sub" data-en="Choose the number of artists and a cover. Songs are shuffled for every game.">Выбери количество исполнителей и обложку. Песни перемешиваются для каждой партии.</p></div><button class="dialog-close" data-close="artistDialog" aria-label="Закрыть сборку набора" data-en-aria-label="Close mix builder">×</button></div>
+  <label class="setting-label" for="mixCount"><span data-en="Number of artists">Количество исполнителей</span><input class="field" id="mixCount" type="number" min="1" max="50" value="8"></label>
+  <fieldset class="mix-cover-picker"><legend data-en="Cover">Обложка</legend><div id="mixCovers"></div></fieldset>
   <label class="setting-label" for="artistInput"><span data-en="Artist name">Имя исполнителя</span><input class="field" id="artistInput" type="search" placeholder="madk1d, тёмный принц, Скриптонит…" data-en-placeholder="Metallica, The Weeknd, BLACKPINK…" maxlength="100" autocomplete="off"></label>
   <div id="mixArtists" class="mix-artists" aria-label="Выбранные исполнители" data-en-aria-label="Selected artists"></div>
   <p id="artistStatus" class="sub mix-status" role="status"></p>
@@ -59,6 +61,6 @@
   <ul class="lineup-list" id="lineupList"></ul>
 </dialog>
 <script type="module" src="../shared/menu.js?v=ui-20261029"></script>
-<script type="module" src="record-store.js?v=music-packs-20261120"></script>
+<script type="module" src="record-store.js?v=music-covers-20261130"></script>
 </body>
 </html>
