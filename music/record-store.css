@@ -18,7 +18,7 @@ body.record-store { background:#0d0c14; }
 .record-store .top-right button { color:#e9dbc8; border-color:#e8c27a38; background:#100f12a1; padding:9px 16px; }
 .record-store .music-home { display:block; padding:0; }
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.store-masthead { text-align:center; margin:-17px 0 12px; pointer-events:none; }
+.store-masthead { margin:12px 0 14px; pointer-events:none; }
 .store-sign { width:min(600px,65vw); margin:auto; line-height:1; animation:neon-ignite 1.4s linear both; }
 .store-sign svg { width:100%; height:auto; overflow:visible; display:block; }
 .store-sign text { font:italic 110px Montserrat,sans-serif; letter-spacing:-4px; }
@@ -334,13 +334,14 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
   display:flex;
   align-items:center;
   font-family:inherit;
-  font-weight:400;
-  font-size:clamp(10px,11cqw,34px);
-  line-height:1.06;
+  font-style:italic;
+  font-weight:700;
+  font-size:clamp(10px,10.6cqw,36px);
+  line-height:1.03;
   color:#fff1d6;
   text-align:left;
   text-shadow:0 1px 3px #24150c;
-  transform:none;
+  transform:rotate(-2deg);
   overflow-wrap:normal;
 }
 .mix-cover-picker { border:0;padding:0;margin:15px 0;min-width:0; }
@@ -350,3 +351,157 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 #mixCovers button[aria-pressed="true"] { border-color:var(--gold);outline:1px solid var(--gold); }
 .cover-swatch { display:block;position:relative;overflow:hidden;aspect-ratio:1;margin-bottom:5px;border-radius:3px; }
 #mixCount { max-width:110px; }
+
+body.record-store:has(.record-shop)::before {
+  background:linear-gradient(180deg,#190a06a3,transparent 36%,#14070475),url('assets/record-store/listening-room/background.webp') center top/cover;
+}
+.record-shop {
+  --wood:linear-gradient(0deg,#24100760,#6b37171f),url('assets/record-store/listening-room/walnut.webp');
+}
+.record-shop .store-sign {
+  width:min(530px,85vw);
+  margin:0;
+}
+.record-shop .crate-back {
+  inset:0 0 10px;
+  border-color:#684024;
+  background:linear-gradient(#2c150bc9,#331507a3),var(--wood);
+  background-size:cover;
+}
+.record-shop .record-crate::before,.record-shop .record-crate::after { bottom:7px; }
+.record-shop .crate-lip {
+  justify-content:center;
+  min-height:67px;
+  margin-top:-7px;
+  border-top:3px solid #aa7348;
+}
+.record-shop .shelf-navigation button {
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 20%,#f0c881,#b57d3e 74%,#815128);
+  color:#2d190e;
+  border-color:#efbb79;
+}
+.record-shop .shelf-navigation button:hover:not(:disabled) { background:#eac18a; }
+.record-shop .shelf-navigation button:disabled { filter:brightness(.7); }
+.record-shop .pack-card { --sleeve-tilt:-1.6deg; }
+.record-shop .pack-card:nth-child(3n+2) { --sleeve-tilt:.9deg; }
+.record-shop .sleeve-cover { rotate:var(--sleeve-tilt); }
+.record-shop .sleeve-graphic img { filter:none; }
+.record-shop .sleeve-graphic:has(img)::after {
+  background:linear-gradient(180deg,#1d100b86, #1d100b30 34%, transparent 58%);
+}
+.record-store .record-shop .sleeve-lettering {
+  inset:10% 12% auto 8%;
+  display:block;
+  height:auto;
+  padding:0;
+  text-wrap:balance;
+  transform:none;
+}
+.record-store .record-shop :is([data-pack="new-wave"],[data-pack="ru-rap"],[data-pack="modern-pop"],[data-pack="mom-pop"],[data-pack="dad-rock"],[data-pack="metal"]) .sleeve-lettering {
+  right:28%;
+}
+.record-store .record-shop [data-pack="us-hiphop"] .sleeve-lettering { font-size:9.6cqw; }
+.record-shop .shop-counter { display:grid; gap:9px; }
+.record-shop .counter-player .store-deck {
+  width:100%;
+  max-width:390px;
+  margin-block:-11% -15%;
+  transform:perspective(720px) rotateX(26deg);
+}
+.home-deck .deck-vinyl,.home-deck .deck-trigger {
+  width:61%;
+  left:12%;
+  top:18.3%;
+}
+.home-deck .deck-vinyl { box-shadow:0 3px 4px #000b; }
+.home-deck .disc-spinning {
+  background:#16130f url('assets/record-store/listening-room/vinyl.webp') center/103% no-repeat;
+  box-shadow:inset 0 0 0 1px #351e0c;
+}
+.home-deck .disc-label { inset:33%; background:color-mix(in srgb,var(--label-color) 22%,#dfb787); }
+.home-deck .disc-label span { font-size:13cqw; }
+.home-deck .deck-arm {
+  left:69%;
+  top:20.6%;
+  transform:rotate(21deg);
+}
+.home-deck:hover .deck-arm { transform:rotate(31deg); }
+.record-store .record-shop .store-start { display:grid; grid-template-columns:1fr; gap:9px; }
+.record-store .record-shop .store-start #startBtn {
+  min-height:54px;
+  background:linear-gradient(155deg,#d28d53,#ae522e 68%,#813619);
+  border:1px solid #f5bd7bbb;
+  color:#fff1d7;
+  font-style:italic;
+  box-shadow:inset 0 1px #ffe2b383,0 6px 13px #200904a3;
+}
+.record-store .record-shop .store-start #friendsBtn {
+  min-height:44px;
+  border:1px solid #e6bf87;
+  border-radius:999px;
+  background:#1b100b9c;
+  color:#f8e6cb;
+  box-shadow:none;
+  font-weight:500;
+  font-size:clamp(14px,1.35vw,22px);
+}
+.record-shop .store-rounds .setting-label {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:12px;
+  margin:5px 0 0;
+}
+.record-store .record-shop .round-choice {
+  border-radius:999px;
+  border-color:#e6bf8780;
+  background:#22130cd9;
+}
+.record-store .record-shop .round-choice.selected {
+  background:linear-gradient(#ca8350,#8a391c);
+  border-color:#f6ad69;
+  color:#fff1d7;
+}
+.store-mix,.store-options { text-align:center; }
+.store-mix .artist-picker,.store-options summary {
+  display:inline-block;
+  padding:7px 10px;
+  color:#f0d7b3;
+  background:#21130cb0;
+  border:1px solid #d5ab6745;
+  border-radius:7px;
+  cursor:pointer;
+  font-size:13px;
+}
+.store-mix .artist-picker { text-decoration:underline; text-underline-offset:3px; }
+.store-options[open] summary { margin-bottom:8px; }
+.store-options .store-settings { text-align:left; }
+.store-options .store-tools { grid-column:1/-1; }
+@media(min-width:821px) {
+  .record-shop .store-masthead { margin:-4px 0 6px; }
+  .record-shop .shop-layout { grid-template-columns:minmax(0,1fr) clamp(270px,24vw,370px); gap:clamp(20px,2vw,34px); }
+  .record-shop .sleeve-grid { position:relative; gap:24px 15px; }
+  .record-shop .sleeve-grid::before {
+    content:''; position:absolute; top:50%; inset-inline:-12px; height:12px; z-index:-1;
+    background:var(--wood) center/cover; box-shadow:0 3px 4px #150700bd,inset 0 1px #d69757ad;
+    pointer-events:none;
+  }
+}
+@media(min-width:1300px) {
+  .record-shop .store-masthead { margin:12px 0 12px; }
+  .record-shop .store-sign { width:min(40vw,680px); }
+  .record-shop .counter-player .store-deck { margin-bottom:-12%; }
+  .record-store .record-shop .store-start { gap:14px; }
+  .record-store .record-shop .store-start #startBtn:not(:disabled) { min-height:73px; font-size:32px; }
+  .record-store .record-shop .store-start #friendsBtn { min-height:56px; }
+  .record-store .record-shop .round-choice { min-height:40px; }
+}
+@media(max-width:600px) {
+  .record-shop .store-masthead { margin:13px 0 18px; }
+  .record-shop .store-sign { margin-inline:auto; }
+  .record-shop .shop-counter { width:min(100%,430px); margin:0 auto; }
+  .record-shop .counter-player .store-deck { width:95%; }
+}

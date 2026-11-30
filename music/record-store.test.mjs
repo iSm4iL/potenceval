@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { PACKS } from './catalog.js';
 import { shelfPage, selectionPage, recordArt } from './record-store-model.js';
 
@@ -28,8 +29,7 @@ test('a custom artist remains reachable and gets a safe shared sleeve', () => {
   assert.equal(shelfPage(all, 1).items.at(-1).id, 'artist-42');
   assert.equal(recordArt('artist-42'), recordArt('new-wave'));
   assert.equal(recordArt('../secret'), recordArt('new-wave'));
-  // своя обложка у каждой подборки; `art` — временно чужая, пока своя не нарисована
-  const own = PACKS.filter(p => !p.art);
-  assert.equal(new Set(own.map(p => recordArt(p.id))).size, own.length);
-  for (const p of PACKS.filter(p => p.art)) assert.ok(own.some(o => o.id === p.art));
+  const sleeves = PACKS.map(p => recordArt(p.id));
+  assert.equal(new Set(sleeves).size, PACKS.length);
+  for (const sleeve of sleeves) assert.ok(existsSync(new URL(sleeve, import.meta.url)), sleeve);
 });
