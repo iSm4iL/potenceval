@@ -1,3 +1,4 @@
+import { coverDesign, coverDesigns } from './record-store-model.js?v=music-sleeves-20261201';
 import { t, lang } from '../shared/i18n.js?v=ui-20261029';
 import { $, esc, LS, toast, enter, confetti } from '../shared/kit.js';
 import { LENGTHS, POINTS, ARTIST_BONUS, createGame, guess, guessArtist, skip, openStep, surrender, nextRound, replaceBroken, restoreGame } from './game.js?v=music-covers-20261130';
@@ -19,8 +20,7 @@ const stage = $('#stage'), player = new AudioPlayer(), service = createDeezerCli
 const stored = LS.get('music.online.settings') || {};
 const savedArtists = LS.get('music.online.mix');
 const mixOptions = LS.get('music.online.mixOptions') || {};
-const mixCovers = ['rings', 'waves', 'diagonal', 'orbit'];
-let mixCover = mixCovers.includes(mixOptions.cover) ? mixOptions.cover : 'rings';
+let mixCover = coverDesign(mixOptions.cover);
 let mixLimit = 8;
 const validMixArtist = a => Number.isSafeInteger(a?.id) && a.id > 0 && typeof a.name === 'string' && a.name.trim();
 const artistKey = artist => artistIdentity(String(artist.id));
@@ -475,6 +475,7 @@ function renderSummary() {
 
 async function openMix() {
   mixArtists = [...(customPack?.artists || [])];
+  mixCover = coverDesign(customPack?.cover);
   mixLimit = mixArtists.length || 8;
   $('#mixCount').value = mixLimit;
   renderMixCovers();
@@ -552,7 +553,7 @@ $('#artistInput').oninput = () => {
   }, 300);
 };
 function renderMixCovers() {
-  const labels = [t('Кольца', 'Rings'), t('Волны', 'Waves'), t('Диагонали', 'Diagonals'), t('Орбита', 'Orbit')];
+  const labels = [t('Янтарь', 'Amber'), t('Бордовый', 'Burgundy'), t('Хвоя', 'Pine'), t('Полночь', 'Midnight')];
   $('#mixCovers').innerHTML = mixCovers.map((cover, i) => `<button type="button" data-cover="${cover}" aria-pressed="${mixCover === cover}"><span class="cover-swatch cover-${cover}" aria-hidden="true"></span>${labels[i]}</button>`).join('');
   $('#mixCovers').querySelectorAll('button').forEach(button => button.onclick = () => {
     mixCover = button.dataset.cover;

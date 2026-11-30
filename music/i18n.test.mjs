@@ -51,6 +51,7 @@ async function renderInterfaceStates() {
   const fs = await import('node:fs');
   const { t, lang } = await import('./shared/i18n.js');
   const catalog = await import('./music/catalog.js');
+  const { coverDesign, coverDesigns } = await import('./music/record-store-model.js');
   const game = await import('./music/game.js');
   const feedback = await import('./music/feedback.js');
   const multiplayerGame = await import('./music/multiplayer-game.js');
@@ -71,7 +72,7 @@ async function renderInterfaceStates() {
   const outputs = [];
   const saved = new Map();
   const context = {
-    ...catalog, ...game, ...feedback, ...multiplayerGame, t, lang, tracks, outputs, Event,
+    ...catalog, ...game, ...feedback, ...multiplayerGame, coverDesign, coverDesigns, t, lang, tracks, outputs, Event,
     $: node, esc: value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;'),
     LS: { get: key => saved.get(key) || null, set: (key, value) => saved.set(key, value) },
     document: { querySelectorAll: () => [], createElement: () => node(Symbol()), body: node('body'), head: node('head') },

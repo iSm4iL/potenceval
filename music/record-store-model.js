@@ -13,7 +13,5 @@ export function selectionPage(items, selected, previous, page) {
   return selected !== previous ? Math.max(0, Math.floor(items.findIndex(item => item.id === selected) / 8)) : shelfPage(items, page).page;
 }
 
-export function coverDesign(id, selected) {
-  const designs = ['rings', 'waves', 'diagonal', 'orbit'];
-  return designs.includes(selected) ? selected : designs[Math.max(0, PACKS.findIndex(pack => pack.id === id)) % designs.length];
-}
+export const coverDesigns = ['rings', 'waves', 'diagonal', 'orbit'];
+export const coverDesign = selected => coverDesigns.includes(selected) ? selected : coverDesigns[0];

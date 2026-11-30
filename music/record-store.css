@@ -289,13 +289,43 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 .sleeve-graphic {
   position:absolute;
   inset:36% 0 0;
-  background-color:#242525;
-  background-image:var(--cover-pattern);
+  overflow:hidden;
+  background:#38271d;
 }
-.cover-rings { --cover-pattern:repeating-radial-gradient(circle at 50% 55%,transparent 0 8px,var(--cover-ink,#d5986a) 9px 11px,transparent 12px 18px); }
-.cover-waves { --cover-pattern:repeating-radial-gradient(ellipse at 0 100%,transparent 0 9px,var(--cover-ink,#7aa5a0) 10px 15px,transparent 16px 24px); }
-.cover-diagonal { --cover-pattern:repeating-linear-gradient(135deg,transparent 0 16px,var(--cover-ink,#a895bb) 17px 27px,transparent 28px 43px); }
-.cover-orbit { --cover-pattern:radial-gradient(circle at 68% 38%,var(--cover-ink,#c79d5f) 0 24%,transparent 25%),repeating-radial-gradient(ellipse at 20% 90%,transparent 0 9px,#e9dfc95c 10px 11px,transparent 12px 21px); }
+.sleeve-graphic img {
+  inset:0;
+  object-position:center 57%;
+  filter:saturate(.83) sepia(.11);
+}
+.sleeve-graphic:has(img)::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#bb823c19,transparent 34%,#21100939);
+}
+.cover-rings { --sleeve-tone:#58371e; --record-label:#d6a367; }
+.cover-waves { --sleeve-tone:#54232b; --record-label:#b8655b; }
+.cover-diagonal { --sleeve-tone:#253b32; --record-label:#a4a376; }
+.cover-orbit { --sleeve-tone:#262c43; --record-label:#8e9cb1; }
+.sleeve-graphic[class*=" cover-"], .cover-swatch {
+  background:linear-gradient(144deg,#eec78625,#0b07084d), var(--sleeve-tone);
+}
+.sleeve-graphic[class*=" cover-"]::before, .cover-swatch::before {
+  content:'';
+  position:absolute;
+  width:68%;
+  aspect-ratio:1;
+  top:57%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(circle,#201b1a 0 2%,transparent 2.5%),
+    radial-gradient(circle,var(--record-label) 0 25%,#171413 25.7% 28%,transparent 28.7%),
+    conic-gradient(from 15deg,transparent,#e9bc8e26,transparent 31%,transparent 55%,#e9bc8e23,transparent 86%),
+    repeating-radial-gradient(circle,#181514 0 1px,#322823 1.5px 2px,#171413 2.5px 3px);
+  box-shadow:0 4px 9px #0008,0 0 0 1px #110d0c;
+}
 .record-store .pack-card .sleeve-lettering {
   inset:0 0 auto;
   height:36%;
@@ -310,17 +340,12 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
   transform:none;
   overflow-wrap:normal;
 }
-.record-store .sleeve-mark {
-  left:8%;
-  bottom:6%;
-  max-width:84%;
-  font-size:clamp(5px,3.2cqw,9px);
-  color:#f7ecda;
-}
 .mix-cover-picker { border:0;padding:0;margin:15px 0;min-width:0; }
 .mix-cover-picker legend { margin-bottom:8px;font-size:13px;color:var(--muted); }
 #mixCovers { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px; }
 #mixCovers button { min-width:0;padding:5px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--text);font:inherit;font-size:11px; }
 #mixCovers button[aria-pressed="true"] { border-color:var(--gold);outline:1px solid var(--gold); }
-.cover-swatch { display:block;aspect-ratio:1;margin-bottom:5px;background-color:#242525;background-image:linear-gradient(#e9dfc9 0 32%,transparent 32%),var(--cover-pattern);border-radius:3px; }
+.cover-swatch { display:block;position:relative;overflow:hidden;aspect-ratio:1;margin-bottom:5px;border-radius:3px; }
+.cover-swatch::before { top:72.5%; }
+.cover-swatch::after { content:'';position:absolute;inset:0 0 auto;height:36%;background:#e9dfc9; }
 #mixCount { max-width:110px; }
