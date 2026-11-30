@@ -203,5 +203,5 @@ function rotate(now) {
 requestAnimationFrame(rotate);
 
 new MutationObserver(decorate).observe(stage, { childList: true });
-await import('./app.js?v=music-sleeves-20261201');
+await import('./app.js?v=music-sleeves-20261201-2');
 decorate();

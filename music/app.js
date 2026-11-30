@@ -554,7 +554,7 @@ $('#artistInput').oninput = () => {
 };
 function renderMixCovers() {
   const labels = [t('Янтарь', 'Amber'), t('Бордовый', 'Burgundy'), t('Хвоя', 'Pine'), t('Полночь', 'Midnight')];
-  $('#mixCovers').innerHTML = mixCovers.map((cover, i) => `<button type="button" data-cover="${cover}" aria-pressed="${mixCover === cover}"><span class="cover-swatch cover-${cover}" aria-hidden="true"></span>${labels[i]}</button>`).join('');
+  $('#mixCovers').innerHTML = coverDesigns.map((cover, i) => `<button type="button" data-cover="${cover}" aria-pressed="${mixCover === cover}"><span class="cover-swatch cover-${cover}" aria-hidden="true"></span>${labels[i]}</button>`).join('');
   $('#mixCovers').querySelectorAll('button').forEach(button => button.onclick = () => {
     mixCover = button.dataset.cover;
     renderMixCovers();
