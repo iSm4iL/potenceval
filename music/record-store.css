@@ -296,7 +296,7 @@ html[lang="en"] .crate-stamp { max-width:120px; font-size:16px; }
 .cover-waves { --cover-pattern:repeating-radial-gradient(ellipse at 0 100%,transparent 0 9px,var(--cover-ink,#7aa5a0) 10px 15px,transparent 16px 24px); }
 .cover-diagonal { --cover-pattern:repeating-linear-gradient(135deg,transparent 0 16px,var(--cover-ink,#a895bb) 17px 27px,transparent 28px 43px); }
 .cover-orbit { --cover-pattern:radial-gradient(circle at 68% 38%,var(--cover-ink,#c79d5f) 0 24%,transparent 25%),repeating-radial-gradient(ellipse at 20% 90%,transparent 0 9px,#e9dfc95c 10px 11px,transparent 12px 21px); }
-.record-store .sleeve-lettering {
+.record-store .pack-card .sleeve-lettering {
   inset:0 0 auto;
   height:36%;
   box-sizing:border-box;
