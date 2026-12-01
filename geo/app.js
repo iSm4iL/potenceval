@@ -1,5 +1,5 @@
 import { $, esc, LS, toast, confetti, A, nudge } from '../shared/kit.js';
-import { PACKS, COUNTRIES, t, lang, countryCount, localizeWorld } from './i18n.js?v=clues-20261112';
+import { PACKS, COUNTRIES, t, lang, countryCount, localizeWorld } from './i18n.js?v=fact-rotation-20261201';
 import { WORLD as WORLD_RU, SHAPES } from './atlas.js?v=clues-20261025';
 import { PHOTOS, PERSON_PHOTOS, PERSON_DEPICTIONS } from './photos.js?v=clues-20261112';
 import { banknoteHTML, banknoteFor, banknoteKind } from './banknotes.js?v=clues-20261112';
@@ -9,7 +9,7 @@ import { BRANDS } from './brands.js?v=clues-20261112';
 import { BRAND_MEDIA } from './brand-media.js?v=clues-20261112';
 import { PHOTO_CREDITS } from './media-credits.js?v=clues-20261112';
 import { MONEY } from './content.js?v=atlas-20261028b';
-import { CLUES, START, WRONG, DIRECTION_COST, buyDirection, norm, nameIndex, matchCountry, canOpen, cluePrice, currencyPrice, openClue, refundWalk, guess, guidance, surrender, createGame, award, nextRound, selectFacts } from './game.js?v=clues-20261107';
+import { CLUES, START, WRONG, DIRECTION_COST, buyDirection, norm, nameIndex, matchCountry, canOpen, cluePrice, currencyPrice, openClue, refundWalk, guess, guidance, surrender, createGame, award, nextRound, selectFacts } from './game.js?v=fact-rotation-20261201';
 
 const WORLD = localizeWorld(WORLD_RU);
 const stage = $('#stage'), byId = new Map(COUNTRIES.map(c => [c.id, c]));
@@ -45,6 +45,7 @@ const FOOD_ART = {
 const shape = id => `<svg viewBox="-20 -20 1040 1040" aria-label="${t("Контур страны","Country outline")}"><path d="${SHAPES[id]}"/></svg>`;
 const exitBtn=$('#exitBtn'), AVATARS=['🕵️','🦊','🐱','🦉'];
 const roundChoices=pack=>{const max=poolOf(pack).length;return [5,10,15].filter(n=>n<=max);};
+const factHistoryKey = lang === 'ru' ? 'geo.facts.v3' : 'geo.facts.v3.en';
 let freshClue=null;
 let game = null, active = 'fact1', roundFacts = [], settled = false;
 
@@ -135,21 +136,27 @@ function start() {
 }
 function beginRound() {
   resetWalk(); active='fact1'; settled=false;
-  const c=byId.get(game.round.id), historyKey=lang==='ru'?'geo.facts.v3':'geo.facts.v3.en', history=LS.get(historyKey) || {};
+  const c=byId.get(game.round.id), history=LS.get(factHistoryKey) || {};
   if(c.id==='KZ'){
     const previous=LS.get('geo.brand.kazakhstan');
     game.round.brandId=previous==='KZ'?'KZ-RAKHAT':'KZ';
     LS.set('geo.brand.kazakhstan',game.round.brandId);
   }
-  const facts=c.facts, used=Array.isArray(history[c.id])?history[c.id]:[];
+  const used=Array.isArray(history[c.id])?history[c.id]:[];
   roundFacts=selectFacts(c.factEntries,used,Math.random,c.personSubjects);
-  const unique=[...new Set(facts)];
-  history[c.id]=[...new Set([...used,...roundFacts])];
-  if(history[c.id].length>=unique.length) history[c.id]=roundFacts;
-  LS.set(historyKey,history);
+  rememberRoundFacts();
   const recent=LS.get('geo.recent');
   LS.set('geo.recent',[...(Array.isArray(recent)?recent:[]).filter(id=>id!==c.id),c.id].slice(-COUNTRIES.length));
   renderRound(); scrollTo({top:0,behavior:'instant'});
+}
+function rememberRoundFacts() {
+  const {id, open, done} = game.round;
+  const shown = roundFacts.filter((_, index) => done || open.includes(`fact${index + 1}`));
+  const history = LS.get(factHistoryKey) || {};
+  const used = Array.isArray(history[id]) ? history[id] : [];
+  const active = byId.get(id).facts;
+  history[id] = [...used.filter(text => active.includes(text) && !shown.includes(text)), ...shown];
+  LS.set(factHistoryKey, history);
 }
 function renderRound() {
   const r=game.round;
@@ -168,7 +175,9 @@ function renderRound() {
     const key=b.dataset.clue;
     if(r.open.includes(key)||r.done){openEvidence(key);return;}
     if(!canOpen(r,key))return;
-    const price=cluePrice(r,key);openClue(r,key);freshClue=key;active=key;update();toast(`${CLUES.find(c=>c.key===key).label}: −${price} ${t('очков','points')}`,1800);
+    const price=cluePrice(r,key);openClue(r,key);
+    if (key === 'fact2') rememberRoundFacts();
+    freshClue=key;active=key;update();toast(`${CLUES.find(c=>c.key===key).label}: −${price} ${t('очков','points')}`,1800);
   };
   $('#giveUp').onclick=()=>{surrender(r);finishRound();};
 }
@@ -298,7 +307,7 @@ function submit(){
   update();toast(`${nameOf(id)} — ${t('мимо','incorrect')}. −${WRONG} ${t('очков','points')}.`,2200);
 }
 function finishRound(){
-  const r=game.round,c=byId.get(r.id);resetWalk();update();
+  const r=game.round,c=byId.get(r.id);rememberRoundFacts();resetWalk();update();
   $('#guessForm').hidden=true;$('#giveUp').hidden=true;$('.answer-note').hidden=true;
   const heading=$('.answer-panel h2');
   heading.textContent=c.name;

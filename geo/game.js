@@ -103,14 +103,25 @@ export function countryOrder(ids, rounds, recent = [], rnd = Math.random) {
 export function selectFacts(facts, used = [], rnd = Math.random, excludedSubjects = []) {
   const rows = [...new Map(facts.map(f => { const row = typeof f === 'string' ? { text: f } : f; return [row.text, row]; })).values()]
     .filter(f => !(f.subjects || []).some(s => excludedSubjects.includes(s)));
+  const age = new Map(used.map((text, index) => [text, index + 1]));
   const pairs = [];
-  for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
-    const a = rows[i], b = rows[j];
-    if (a.topic && a.topic === b.topic || (a.subjects || []).some(s => (b.subjects || []).includes(s))) continue;
-    pairs.push([a.text, b.text]);
+  for (const lead of rows) for (const follow of rows) {
+    if (lead === follow || (lead.topic && lead.topic === follow.topic) || (lead.subjects || []).some(s => (follow.subjects || []).includes(s))) continue;
+    const firstAge = age.get(lead.text) || 0, secondAge = age.get(follow.text) || 0;
+    pairs.push({
+      texts: [lead.text, follow.text],
+      reserve: Number(lead.difficulty === 'reserve') + Number(follow.difficulty === 'reserve'),
+      weakLead: Number(lead.difficulty === 'direct'),
+      seen: Number(firstAge > 0) + Number(secondAge > 0),
+      recency: firstAge + secondAge,
+      weakFollowUp: Number(follow.difficulty !== 'direct'),
+      leadAge: firstAge,
+    });
   }
-  const ordered = shuffle(pairs, rnd).sort((a, b) => a.filter(f => used.includes(f)).length - b.filter(f => used.includes(f)).length);
-  return ordered.length ? shuffle(ordered[0], rnd) : [];
+  const [best] = shuffle(pairs, rnd).sort((a, b) =>
+    a.reserve - b.reserve || a.weakLead - b.weakLead || a.seen - b.seen ||
+    a.recency - b.recency || a.weakFollowUp - b.weakFollowUp || a.leadAge - b.leadAge);
+  return best?.texts || [];
 }
 export function surrender(r) {
   if (r.done) return;

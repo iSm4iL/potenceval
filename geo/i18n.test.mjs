@@ -1,4 +1,5 @@
 import { FACT_PAIRS, PERSON_ROSTER } from './editorial.js';
+import { EXPANDED_FACTS } from './fact-expansion.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COUNTRIES } from './countries.js';
@@ -6,7 +7,7 @@ import { FACTS, PEOPLE, OMIT_PEOPLE, MONEY } from './content.js';
 import { WORLD } from './atlas.js';
 import { PROFILES_EN, FACTS_EN } from './content-en.js';
 import { localizeCountry, localizeWorld } from './i18n.js';
-import { nameIndex, matchCountry, currencyPrice, selectFacts } from './game.js';
+import { nameIndex, matchCountry, currencyPrice } from './game.js';
 import { banknoteFor } from './banknotes.js';
 
 const ids = COUNTRIES.map(c => c.id).sort();
@@ -19,9 +20,11 @@ test('all 112 dossiers retain the curated facts in both languages and complete E
   assert.deepEqual(Object.keys(FACTS_EN).sort(), ids);
   for (const raw of COUNTRIES) {
     const ru = localizeCountry(raw, 'ru'), en = localizeCountry(raw, 'en');
-    assert.deepEqual(ru.facts, FACT_PAIRS[raw.id].map(f=>f[1]));
-    assert.equal(en.facts.length, ru.facts.length, raw.id);
-    assert.equal(new Set(en.facts).size, FACT_PAIRS[raw.id].length, raw.id);
+    const original = FACT_PAIRS[raw.id], added = EXPANDED_FACTS[raw.id] || [];
+    assert.deepEqual(ru.facts, [...original.map(f=>f[1]), ...added.map(f=>f[3])], raw.id);
+    assert.deepEqual(en.facts, [...original.map(f=>f[2]), ...added.map(f=>f[4])], raw.id);
+    assert.equal(new Set(ru.facts).size, ru.facts.length, raw.id);
+    assert.equal(new Set(en.facts).size, en.facts.length, raw.id);
     for (const text of [en.name, en.food[0], en.currency, en.phrase[1], ...en.facts, ...(en.person?.slice(0, 2) || [])]) {
       assert.equal(typeof text, 'string', `${raw.id}: missing translation`);
       assert.ok(text.length > 1, raw.id);
@@ -30,9 +33,6 @@ test('all 112 dossiers retain the curated facts in both languages and complete E
     assert.equal(en.food[1], raw.food[1], `${raw.id}: preserve photo key`);
     assert.equal(en.person === null, !PERSON_ROSTER[raw.id], raw.id);
     if (en.person) assert.equal(en.person[2], PERSON_ROSTER[raw.id][4]);
-    // Every translated fact participates in the same rotation, including the additional facts.
-    const first = selectFacts(en.facts, [], () => 0);
-    assert.equal(new Set([...first, ...selectFacts(en.facts, first, () => 0)]).size, Math.min(4, en.facts.length), raw.id);
   }
 });
 

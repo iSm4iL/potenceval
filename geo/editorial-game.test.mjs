@@ -30,3 +30,27 @@ test('fact selection avoids shared topics, subjects and the person clue, includi
  }
  assert.deepEqual(selectFacts([{text:'a',topic:'x'},{text:'b',topic:'x'}]),[], 'never silently pair two incompatible clues');
 });
+
+test('a medium fact leads into a clearer paid clue and obscure facts stay in reserve', () => {
+ const facts = [
+  {text:'obscure monument', difficulty:'reserve'},
+  {text:'strong association', difficulty:'direct'},
+  {text:'useful lead', difficulty:'anchor'},
+ ];
+ for (const n of [0, .3, .9]) {
+  assert.deepEqual(selectFacts(facts, [], () => n), ['useful lead', 'strong association']);
+  assert.deepEqual(selectFacts(facts, ['useful lead', 'strong association'], () => n), ['useful lead', 'strong association']);
+ }
+});
+
+test('fact rotation prefers the least recently shown pair once the pool is familiar', () => {
+ const facts = ['oldest', 'older', 'recent', 'newest'];
+ for (const n of [0, .3, .9]) {
+  assert.deepEqual(new Set(selectFacts(facts, facts, () => n)), new Set(['oldest', 'older']));
+ }
+});
+
+test('when two medium clues make a pair, the older clue is shown first', () => {
+ const facts = [{text:'A', difficulty:'anchor'}, {text:'B', difficulty:'anchor'}, {text:'C', difficulty:'direct'}];
+ assert.deepEqual(selectFacts(facts, ['A', 'B', 'C'], () => 0), ['A', 'B']);
+});

@@ -1,6 +1,6 @@
 # Guess country: curated content sources
 
-Reviewed 2026-10-28. This ledger covers `content.js`, not the original dossiers.
+Reviewed 2026-10-28. This ledger covers `content.js`. The current game fact pool and how to extend it are described in [editorial-review.md](editorial-review.md). Newly added facts carry their sources in [fact-expansion.js](fact-expansion.js).
 
 The links below were opened with the web tool. UNESCO descriptions and Statements of Outstanding Universal Value are primary heritage records; wording is independently condensed into Russian. A link supports the described site, not every possible claim about its country. No external image is required. Historical dates are not assertions about present rankings. World-recognizability of people is an editorial judgment, not an objectively verified metric.
 

@@ -1,5 +1,6 @@
-// Авторский основной набор: старые досье и дополнительные справки не подмешиваются.
-// Две независимые темы на страну; источники и ограничения — editorial-review.md.
+import { EXPANDED_FACTS } from './fact-expansion.js?v=fact-rotation-20261201';
+
+// Авторский основной набор. Источники исходной редакции — editorial-review.md.
 export const FACT_PAIRS = {
   RU: [['travel','По этой стране проходит Транссибирская железная дорога: путешествие через неё занимает несколько суток.','The Trans-Siberian Railway crosses this country; the journey takes several days.'],['nature','Здесь находится Байкал — глубокое пресноводное озеро с прозрачным зимним льдом.','Lake Baikal, a deep freshwater lake famous for its clear winter ice, is here.']],
   UA: [['history','В 1986 году здесь произошла авария на Чернобыльской атомной электростанции.','The Chernobyl nuclear power plant disaster happened here in 1986.'],['technology','Здесь построили огромный шестидвигательный транспортный самолёт «Мрия».','The giant six-engine Mriya cargo aircraft was built here.']],
@@ -344,9 +345,34 @@ Object.assign(PERSON_ROSTER, {
 });
 
 // Дополнительные ограничения для пересечений по смыслу, а не по словам.
-const SUBJECTS = { RU: [['transsiberian'], ['baikal']], AR: [['tango'], ['patagonia']], FI: [['sauna'], ['polar-light']], KR: [['starcraft'], ['hangul']], KP: [['mass-games'], ['dmz']], JM: [['reggae'], ['caribbean']], TR: [[], [], ['ataturk']], NZ: [['peter-jackson']] };
+const SUBJECTS = {
+  AR: [['tango'], ['patagonia']], FI: [['sauna'], ['polar-light']], JM: [['reggae'], ['caribbean']],
+  KP: [['mass-games'], ['dmz']], KR: [['starcraft'], ['hangul']],
+  NP: [['everest-expeditions'], ['everest-expeditions']], NZ: [['peter-jackson'], [], [], ['maori-culture']],
+  RU: [['transsiberian'], ['baikal']], TR: [[], [], ['ataturk']],
+};
+
+// Индексы отредактированы для итогового FACT_PAIRS, после замен и дополнений выше.
+const DIRECT_FACTS = {
+  AE:[0], AM:[0], AU:[0,1,2], BA:[0], BE:[0], BR:[1,2], CA:[0], CN:[1,2], CU:[0], CZ:[0],
+  DE:[0,1], DK:[0], EC:[1], EG:[0], FI:[0], FR:[0], GB:[0], GR:[0,1], HU:[0], IE:[0],
+  IL:[1], IN:[0,1], IR:[0], IT:[0,1], JM:[0], JO:[0], JP:[0,1], KH:[0], KZ:[0],
+  MG:[0], NG:[0], NL:[1], NP:[0], NZ:[0,2], PA:[0], PE:[0], QA:[0], RO:[0], RU:[0,1,2],
+  SA:[0], SE:[1], TH:[0], TM:[0], TR:[0], TZ:[0], UA:[0,1], US:[0,2], UY:[0], VE:[0], ZA:[2],
+};
+const RESERVE_FACTS = {AL:[1], BY:[3], CY:[3], FJ:[1], HU:[2], MD:[2], SK:[3], TH:[1]};
+
 export function editorialFacts(id, locale) {
-  return (FACT_PAIRS[id] || []).map(([topic, ru, en], i) => ({ text: locale === 'en' ? en : ru, topic, subjects: SUBJECTS[id]?.[i] || [] }));
+  const base = (FACT_PAIRS[id] || []).map(([topic, ru, en], index) => ({
+    text: locale === 'en' ? en : ru,
+    topic,
+    subjects: SUBJECTS[id]?.[index] || [],
+    difficulty: RESERVE_FACTS[id]?.includes(index) ? 'reserve' : DIRECT_FACTS[id]?.includes(index) ? 'direct' : 'anchor',
+  }));
+  const added = (EXPANDED_FACTS[id] || []).map(([slug, topic, difficulty, ru, en, source, subjects = []]) => ({
+    slug, text: locale === 'en' ? en : ru, topic, subjects, difficulty, source,
+  }));
+  return [...base, ...added];
 }
 export function editorialPerson(id, locale) {
   const p = PERSON_ROSTER[id];

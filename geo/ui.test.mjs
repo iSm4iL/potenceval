@@ -143,3 +143,13 @@ test('Kazakhstan alternates its two brand logos between rounds', () => {
   run('renderMenu()');
   assert.match(element('#clueMenu').innerHTML, /review-KZ-RAKHAT\.png/);
 });
+
+test('round setup remembers the free fact and records the second only once shown', () => {
+ const {run, storage} = page('ru');
+ run('start()');
+ const id = run('game.round.id');
+ const [first, second] = run('roundFacts');
+ assert.deepEqual(Array.from(storage.get('geo.facts.v3')[id]), [first]);
+ run(`$('#clueMenu').onclick({target:{closest:selector=>selector==='[data-clue]'?{dataset:{clue:'fact2'}}:null}})`);
+ assert.deepEqual(Array.from(storage.get('geo.facts.v3')[id]), [first, second]);
+});
