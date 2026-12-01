@@ -64,6 +64,35 @@ test('expanded facts have primary source links and each dossier cycles through a
  }
 });
 
+test('reviewed giveaway facts leave rotation and their replacements carry sources', () => {
+ const giveaways = {
+  AU: /Кенгуру|kangaroos|Большой Барьерный риф|Great Barrier Reef/iu,
+  CA: /Кленовый лист|maple leaf/iu,
+  FR: /Мона Лиза|Mona Lisa/iu,
+  GB: /Гарри Поттер|Harry Potter|Стоунхендж|Stonehenge/iu,
+  RU: /Транссибирская|Trans.Siberian/iu,
+  US: /высадились на Луну|first landed on the Moon/iu,
+ };
+ for (const [id, pattern] of Object.entries(giveaways)) {
+  for (const locale of ['ru', 'en']) {
+   const entries = editorialFacts(id, locale);
+   assert.doesNotMatch(entries.map(f => f.text).join(' '), pattern, id);
+   assert(entries.some(f => f.difficulty === 'anchor' && f.source), id);
+  }
+ }
+ const reviewedBaseFacts = Object.entries(FACT_PAIRS).flatMap(([id, facts]) =>
+  facts.flatMap(([, , , details], index) => details ? [{id, index, details}] : []));
+ assert(reviewedBaseFacts.length > 0);
+ for (const {id, index, details} of reviewedBaseFacts) {
+  assert.equal(new URL(details.source).protocol, 'https:', id);
+  for (const locale of ['ru', 'en']) {
+   const entry = editorialFacts(id, locale)[index];
+   assert.equal(entry.source, details.source, id);
+   assert.equal(entry.difficulty, 'anchor', id);
+  }
+ }
+});
+
 test('footballers remain limited to a small set of internationally recognised players',()=>{
  const players=Object.entries(PERSON_ROSTER).filter(([,p])=>/footballer/i.test(p[3]));
  assert.deepEqual(players.map(([id])=>id).sort(),['AR','CM','PT']);

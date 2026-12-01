@@ -17,7 +17,7 @@ export const EXPANDED_FACTS = {
     ["pope-francis","religion","anchor","В этой стране родился и вырос Франциск, первый папа римский из Америки.","Francis, the first pope from the Americas, was born and raised in this country.","https://www.vatican.va/content/francesco/en/biography/documents/papa-francesco-biografia-bergoglio.html",["pope-francis"]],
   ],
   AT: [
-    ["mozart-birthplace","music","direct","В этой стране родился Моцарт. В доме, где он провёл детство, теперь работает музей.","Mozart was born in this country. The house where he spent his childhood is now a museum.","https://mozarteum.at/en/mozart-museums/mozarts-birthplace",["mozart"]],
+    ["snow-globe","craft","anchor","Снежный шар изобрели здесь, когда мастер пытался улучшить освещение для хирургов и заметил, что в воде крупинки опускаются, как снег.","The snow globe was invented here when a maker trying to improve lighting for surgeons noticed that particles in water fell like snow.","https://www.austria.info/en-gb/inspiration/snowglobes/",["snow-globe"]],
   ],
   AU: [
     ["flight-recorder","engineering","anchor","Здесь создали ранний авиационный «чёрный ящик», который записывал переговоры экипажа вместе с данными о полёте.","An early aircraft ‘black box’ was developed here to record cockpit conversations alongside flight data.","https://www.dst.defence.gov.au/staff/dave-warren",["flight-recorder"]],
@@ -31,7 +31,7 @@ export const EXPANDED_FACTS = {
   ],
   BE: [
     ["magritte-pipe","art","anchor","Художник из этой страны написал картину с изображением курительной трубки и подписью «Это не трубка».","An artist from this country painted a tobacco pipe and captioned it ‘This is not a pipe’.","https://www.magrittemuseum.be/wp-content/uploads/2021/08/DOSSIER-PEDA-2021-FINAL.pdf#page=20",["magritte"]],
-    ["atomium","architecture","direct","К Всемирной выставке в столице построили Атомиум — здание, похожее на гигантскую модель кристалла железа.","The Atomium, a building shaped like a giant model of an iron crystal, was built in the capital for a world’s fair.","https://atomium.be/the_shape_of_the_atomium?lang=en",["atomium"]],
+    ["lambic","brewing","anchor","В долине у столицы варят ламбик, пиво, брожение которого запускают микроорганизмы из воздуха.","In a valley near the capital, brewers make lambic, a beer whose fermentation begins with microorganisms in the air.","https://www.visit.brussels/en/visitors/what-to-do/unesco-heritage-in-brussels/intangible-heritage",["lambic"]],
   ],
   BG: [
     ["yogurt-bacterium","science","anchor","Микробиолог из этой страны первым описал одну из бактерий, которые сквашивают молоко при приготовлении йогурта.","A microbiologist from this country was the first to describe one of the bacteria used to ferment milk into yogurt.","https://priroda.bas.bg/wp-content/uploads/2025/07/br4-2015-1.pdf#page=1",["grigorov","yogurt-bacterium"]],
@@ -50,7 +50,7 @@ export const EXPANDED_FACTS = {
     ["red-cross-founding","humanitarian-history","anchor","Международный комитет Красного Креста появился здесь в XIX веке, чтобы улучшить помощь раненым на войне.","The International Committee of the Red Cross was founded here in the 19th century to improve care for people wounded in war.","https://www.icrc.org/en/our-history",["red-cross"]],
   ],
   CL: [
-    ["moai","archaeology","direct","Этой стране принадлежит остров Пасхи, где сохранились огромные каменные статуи с вытянутыми лицами.","Easter Island belongs to this country. Huge stone statues with long faces survive there.","https://whc.unesco.org/en/list/715/",["easter-island"]],
+    ["miners-rescue","engineering","anchor","После обвала 33 шахтёра провели под землёй 69 дней. Их одного за другим подняли на поверхность в узкой спасательной капсуле.","After a mine collapse, 33 miners spent 69 days underground. They were brought to the surface one at a time in a narrow rescue capsule.","https://www.nasa.gov/history/history-publications-and-resources/oral-histories/chilean-miners-rescue/",["miners-rescue"]],
   ],
   CM: [
     ["nyos-carbon-dioxide-release","science","anchor","В 1986 году здешнее озеро в кратере вулкана внезапно выбросило облако углекислого газа, которое спустилось в долины.","In 1986 a lake in a volcanic crater here suddenly released a cloud of carbon dioxide that flowed into the valleys below.","https://www.usgs.gov/news/volcano-watch-dont-daydream-low-lying-places-kilauea-caldera",["lake-nyos"]],
@@ -73,7 +73,7 @@ export const EXPANDED_FACTS = {
   ],
   DK: [
     ["oresund-link","transport","anchor","На пути из этой страны в Швецию автомобили и поезда пересекают пролив по мосту и тоннелю, соединённым искусственным островом.","Cars and trains travelling from this country to Sweden cross a strait via a bridge and a tunnel joined by an artificial island.","https://www.oresundsbron.com/en/about-oresundsbron/about-us/facts-about-oresundsbron",["oresund-link"]],
-    ["greenland-self-government","geography","direct","В состав этого королевства входит Гренландия, у которой есть собственное правительство.","Greenland has its own government and is part of this kingdom.","https://denmark.dk/people-and-culture/greenland",["greenland"]],
+    ["offshore-wind","energy","anchor","У берегов этой страны в 1991 году заработала первая в мире морская ветроэлектростанция с одиннадцатью турбинами.","The world’s first offshore wind farm began operating off this country’s coast in 1991, with eleven turbines.","https://ens.dk/sites/ens.dk/files/Vindenergi/offshore_wind_development_final_june_2022.pdf#page=9",["offshore-wind"]],
   ],
   DZ: [
     ["gas-pipeline-to-spain","economy","anchor","Природный газ из этой страны поступает в Испанию по трубе, проложенной по дну Средиземного моря.","Natural gas from this country reaches Spain through a pipeline under the Mediterranean Sea.","https://www.medgaz.com/en/more-information/faqs/",["medgaz"]],
@@ -106,7 +106,7 @@ export const EXPANDED_FACTS = {
     ["lumiere-screening","cinema","anchor","В 1895 году братья Люмьер устроили в столице этой страны один из первых киносеансов, на который продавали билеты.","In 1895 the Lumière brothers held one of the earliest film screenings for a paying audience in this country’s capital.","https://www.institut-lumiere.org/le-cinematographe-lumiere",["lumiere-brothers"]],
   ],
   GB: [
-    ["stonehenge","archaeology","direct","Здесь находится Стоунхендж — древний круг из огромных каменных глыб, часть которых привезли за сотни километров.","Stonehenge is here, an ancient ring of enormous stones, some brought from hundreds of kilometres away.","https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/",["stonehenge"]],
+    ["penicillin","medicine","anchor","Здесь плесень случайно выросла на лабораторной чашке. Бактерии рядом с ней перестали расти, что помогло открыть пенициллин.","Mould grew by chance on a laboratory dish here. Bacteria stopped growing around it, leading to the discovery of penicillin.","https://blog.sciencemuseum.org.uk/adopt-an-object-trail/",["penicillin","alexander-fleming"]],
   ],
   GE: [
     ["chakrulo-voyager-record","music","anchor","Многоголосную народную песню «Чакруло» из этой страны отправили в космос на золотой пластинке «Вояджера».","A polyphonic folk song from this country, Chakrulo, was sent into space on Voyager's Golden Record.","https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/",["chakrulo","voyager-golden-record"]],
@@ -186,7 +186,7 @@ export const EXPANDED_FACTS = {
     ["schengen-agreement","history","direct","В одной из здешних деревень подписали Шенгенское соглашение, положившее начало отмене пограничных проверок между многими странами Европы.","The Schengen Agreement was signed in a village here, paving the way for the removal of border checks between many European countries.","https://culture.ec.europa.eu/cultural-heritage/initiatives-and-success-stories/european-heritage-label/european-heritage-label-sites/village-of-schengen-luxembourg",["schengen-agreement"]],
   ],
   MA: [
-    ["first-african-world-cup-semifinal","sport","direct","В 2022 году её мужская сборная первой из африканских команд дошла до полуфинала чемпионата мира по футболу.","In 2022 its men's team became the first African side to reach a FIFA World Cup semifinal.","https://inside.fifa.com/tournament-organisation/world-cup-2022-in-numbers/fifa-world-cup-qatar-2022-at-a-glance",["world-cup-2022"]],
+    ["strait-of-gibraltar","coast","anchor","От одного из её портов на Гибралтарском проливе до испанского берега около 15 километров.","One of its ports on the Strait of Gibraltar is about 15 kilometres from the Spanish coast.","https://www.visitmorocco.com/sites/default/files/atoms/files/maroc-ang.pdf#page=12",["strait-of-gibraltar"]],
     ["skiing-in-the-atlas","geography","anchor","Зимой в Атласских горах этой страны можно кататься на горных лыжах.","In winter, you can ski in this country's Atlas Mountains.","https://www.visitmorocco.com/en/see-do/nature/green-destinations-and-mountains",["atlas-mountains"]],
   ],
   MC: [
@@ -208,7 +208,7 @@ export const EXPANDED_FACTS = {
     ["cold-war-summit-1989","history","anchor","В 1989 году Михаил Горбачёв и Джордж Буш-старший провели встречу на борту судна в бухте этой страны.","Mikhail Gorbachev and George H. W. Bush held a summit aboard a ship in this country’s harbour in 1989.","https://history.state.gov/historicaldocuments/frus1989-92v31/ch3",["cold-war-summit-1989"]],
   ],
   MX: [
-    ["mariachi","music","direct","Отсюда родом мариачи — ансамбли, в которых пение часто сопровождают струнные и трубы.","Mariachi comes from this country, where ensembles often accompany singers with string instruments and trumpets.","https://ich.unesco.org/en/RL/mariachi-string-music-song-and-trumpet-00575",["mariachi"]],
+    ["manila-galleons","trade","anchor","На тихоокеанское побережье этой страны испанские галеоны везли через Филиппины шёлк и фарфор из Азии.","Spanish galleons brought Asian silk and porcelain to this country’s Pacific coast via the Philippines.","https://www.metmuseum.org/essays/the-manila-galleon-trade-1565-1815",["manila-galleons"]],
   ],
   MY: [
     ["rotating-monarch","politics","anchor","Здесь федерального монарха избирают на пять лет из числа наследственных правителей штатов.","The federal monarch here is elected for a five-year term from among the hereditary rulers of the states.","https://www.majlisraja-raja.gov.my/index.php/en/election-of-his-majesty-yang-dipertuan-agong",["elected-monarchy"]],
@@ -224,10 +224,10 @@ export const EXPANDED_FACTS = {
   ],
   NP: [
     ["kumari-living-goddess","religion","anchor","По местной традиции девочку выбирают на роль Кумари — живого воплощения богини.","In a tradition here, a young girl is chosen as the Kumari, the living embodiment of a goddess.","https://ntb.gov.np/en/living-goddess-kumari",["kumari"]],
-    ["buddha-birthplace","history","direct","В этой стране находится место, где, по буддийской традиции, родился Сиддхартха Гаутама — Будда.","This country is home to the place traditionally recognised as the birthplace of Siddhartha Gautama, the Buddha.","https://whc.unesco.org/en/list/666/",["lumbini"]],
+    ["earthquake-restoration","heritage","anchor","После землетрясений 2015 года местные мастера восстанавливали памятники с помощью традиционных материалов и приёмов, которые веками помогали сохранять застройку столичной долины.","After the 2015 earthquakes, local craftspeople helped restore monuments using traditional materials and methods that had preserved the capital valley’s buildings for centuries.","https://whc.unesco.org/en/decisions/6706",["earthquake-restoration"]],
   ],
   NZ: [
-    ["rugby-haka","sport","direct","Перед регбийными матчами её сборная в чёрной форме исполняет танец хака.","Its national rugby team, dressed in black, performs the haka before matches.","https://www.world.rugby/news/605998/new-zealand-all-black-liam-messam-haka?lang=en",["haka","maori-culture"]],
+    ["bungy-jumping","tourism","anchor","В 1988 году на здешнем подвесном мосту открыли первую в мире площадку для платных прыжков на эластичном тросе.","The world’s first paid bungee-jumping site opened on a suspension bridge here in 1988.","https://nzhistory.govt.nz/page/aj-hackett-bungy-jumps-eiffel-tower",["bungy-jumping"]],
   ],
   OM: [
     ["east-african-sultan-capital","history","anchor","Столица этого султаната одно время находилась на острове у побережья Восточной Африки.","This sultanate's capital was once on an island off the coast of East Africa.","https://www.fm.gov.om/en/about-oman/state/history/",["east-african-sultanate"]],
@@ -316,6 +316,6 @@ export const EXPANDED_FACTS = {
     ["treasure-island-author-grave","literature","anchor","Автор «Острова сокровищ» провёл здесь последние годы жизни и был похоронен на горе над морем.","The author of Treasure Island spent his final years here and was buried on a mountain overlooking the sea.","https://www.samoa.travel/discover/our-history/robert-louis-stevenson/",["robert-louis-stevenson"]],
   ],
   ZA: [
-    ["first-african-world-cup-host","sport","direct","В 2010 году она первой из африканских стран приняла чемпионат мира по футболу.","In 2010 it became the first African country to host the FIFA World Cup.","https://www.sanews.gov.za/south-africa/today-day",["world-cup-2010"]],
+    ["cullinan-diamond","gemstones","anchor","Найденный здесь алмаз «Куллинан» разделили на несколько камней. Два крупнейших украсили британскую корону и королевский скипетр.","The Cullinan Diamond, found here, was cut into several stones. The two largest were set into a British crown and sceptre.","https://www.rct.uk/articles/the-cullinan-diamond",["cullinan-diamond"]],
   ],
 };

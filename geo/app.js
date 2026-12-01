@@ -1,5 +1,5 @@
 import { $, esc, LS, toast, confetti, A, nudge } from '../shared/kit.js';
-import { PACKS, COUNTRIES, t, lang, countryCount, localizeWorld } from './i18n.js?v=fact-rotation-20261201';
+import { PACKS, COUNTRIES, t, lang, countryCount, localizeWorld } from './i18n.js?v=fact-difficulty-20261201';
 import { WORLD as WORLD_RU, SHAPES } from './atlas.js?v=clues-20261025';
 import { PHOTOS, PERSON_PHOTOS, PERSON_DEPICTIONS } from './photos.js?v=clues-20261112';
 import { banknoteHTML, banknoteFor, banknoteKind } from './banknotes.js?v=clues-20261112';
