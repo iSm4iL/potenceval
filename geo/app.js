@@ -51,28 +51,36 @@ let game = null, active = 'fact1', roundFacts = [], settled = false;
 function home() {
   game = null; resetWalk(); document.body.classList.remove('is-investigating');
   exitBtn.hidden = true; $('#progress').hidden = true;
-  stage.innerHTML = `<section class="desk">
-    <div class="folder">
-      <div class="folder-page folder-left">
-        <div class="folder-tab">${t('Досье №','File no.')} 001</div>
-        <span class="stamp-secret">${t("Отдел расследований","Investigation bureau")}</span>
-        <h1>${t("Угадай страну","Guess the country")}</h1>
-        <p class="lead">${t("Выбери папку, открой улики и вычисли страну. Чем меньше улик понадобится, тем больше очков останется.","Pick a folder, follow the evidence and identify the country. Use fewer clues to keep more points.")}</p>
-        <figure class="detective-scene"><img src="../shared/assets/club/geo.webp" alt="" width="768" height="512"></figure>
+  stage.innerHTML = `<section class="archive-home">
+    <header class="archive-heading">
+      <h1>${t("Угадай страну","Guess the country")}</h1>
+      <h2 id="caseFilesLabel">${t("Выбери папку дела","Choose a case file")}</h2>
+    </header>
+    <div class="archive-layout">
+      <div class="archive-rack">
+        <div class="archive-grid" id="caseFiles" role="radiogroup" aria-labelledby="caseFilesLabel">
+          ${PACKS.map(p => `<label class="archive-file">
+            <input type="radio" name="geo-pack" data-pack="${p.id}" ${p.id === settings.pack ? 'checked' : ''}>
+            <span class="archive-tab" aria-hidden="true"></span>
+            <span class="archive-face">
+              <img src="assets/case-archive/${p.id}.webp" alt="" width="508" height="508" draggable="false">
+              <span class="archive-title"><b>${p.name}</b><small>${countryCount(poolOf(p.id).length)}</small></span>
+            </span>
+          </label>`).join('')}
+        </div>
       </div>
-      <div class="folder-page folder-right">
-        <h2 id="caseFilesLabel">${t("Выбери папку дела","Choose a case file")}</h2>
-        <div class="packs" id="caseFiles" role="radiogroup" aria-labelledby="caseFilesLabel">${PACKS.map((p,i) => `<label class="pack"><input type="radio" name="geo-pack" data-pack="${p.id}" ${p.id === settings.pack ? 'checked' : ''}><span class="file-tab" aria-hidden="true">0${i+1}</span><b>${p.name}</b><small>${countryCount(poolOf(p.id).length)}</small></label>`).join('')}</div>
+      <aside class="archive-console">
+        <img class="archive-globe" src="assets/case-archive/globe.webp" alt="" width="624" height="720" draggable="false">
         <div class="setup-row">
           <div><h2 id="roundsLabel">${t("Сколько дел","Number of cases")}</h2><div class="rounds" id="rounds" role="group" aria-labelledby="roundsLabel"></div></div>
-          <div><h2>${t("Кто расследует","Investigators")}</h2><div class="modes" role="radiogroup" aria-label="${t("Режим","Mode")}">
-            <button data-mode="solo" role="radio">${t("Я один","Solo")}</button>
-            <button data-mode="team" role="radio">${t("С друзьями","With friends")}</button>
+          <div><h2 id="geoModeLabel">${t("Режим","Mode")}</h2><div class="modes" role="group" aria-labelledby="geoModeLabel">
+            <button type="button" data-mode="solo">${t("Я один","Solo")}</button>
+            <button type="button" data-mode="team">${t("С друзьями","With friends")}</button>
           </div></div>
         </div>
         <div class="team" id="team"></div>
         <button class="btn primary big" id="startBtn">${t("Открыть дело","Open case")}</button>
-      </div>
+      </aside>
     </div>
   </section>`;
   const drawRounds = () => {
@@ -81,7 +89,7 @@ function home() {
     $('#rounds').innerHTML = list.map(n => `<button class="${n === settings.rounds ? 'on' : ''}" aria-pressed="${n === settings.rounds}" data-rounds="${n}">${n}</button>`).join('');
   };
   const drawTeam = () => {
-    stage.querySelectorAll('[data-mode]').forEach(b => { const on = b.dataset.mode === settings.mode; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); });
+    stage.querySelectorAll('[data-mode]').forEach(b => { const on = b.dataset.mode === settings.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     const team = $('#team');
     team.hidden = settings.mode !== 'team';
     team.innerHTML = settings.players.map((p, i) => `<span class="agent">${AVATARS[i]} ${esc(p)}<button data-drop="${i}" aria-label="${t("Убрать ","Remove ")}${esc(p)}">×</button></span>`).join('')
@@ -101,12 +109,20 @@ function home() {
   };
   stage.onclick = e => {
     const rounds = e.target.closest('[data-rounds]'), drop = e.target.closest('[data-drop]'), mode = e.target.closest('[data-mode]');
-    if (rounds) { settings.rounds = +rounds.dataset.rounds; persist(); drawRounds(); }
+    if (rounds) {
+      settings.rounds = +rounds.dataset.rounds;
+      persist();
+      const previous = $('#rounds').querySelector('.on');
+      previous.classList.remove('on');
+      previous.setAttribute('aria-pressed', 'false');
+      rounds.classList.add('on');
+      rounds.setAttribute('aria-pressed', 'true');
+    }
     if (drop) { settings.players.splice(+drop.dataset.drop, 1); persist(); drawTeam(); }
     if (mode) { settings.mode = mode.dataset.mode; persist(); drawTeam(); if (settings.mode === 'team') $('#agentName')?.focus(); }
   };
   $('#startBtn').onclick = start;
-  A($('.folder'), [{ opacity: 0, transform: 'translateY(40px) rotate(-1.5deg)' }, { opacity: 1, transform: 'none' }], { duration: 700, easing: SPRING });
+  A($('.archive-rack'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 460 });
 }
 
 function start() {

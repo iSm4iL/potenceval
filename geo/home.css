@@ -1,106 +1,252 @@
-/* Case files on the investigator's desk. */
-body[data-game="geo"] .desk {padding:16px 0 32px}
-body[data-game="geo"] .desk .folder {
-  max-width:1160px;
-  grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
-  align-items:start;
-  gap:clamp(22px,4vw,62px);
-  margin:0 auto;
-  padding:clamp(28px,5vw,72px);
-  border:1px solid #916741;
-  border-radius:12px;
-  background:#322016 url('assets/detective-desk.webp') center/cover;
-  box-shadow:0 18px 44px #0009;
+/* The start screen shares the club's type and colors. The investigation has its own layout. */
+body[data-game="geo"]:has(.archive-home) {
+  background:linear-gradient(180deg,transparent 46%,#17070473 77%,#10080399) fixed,
+    #21130b url('assets/case-archive/room.webp') center top / cover no-repeat fixed;
 }
-body[data-game="geo"] .folder-page {min-width:0;padding:0}
-body[data-game="geo"] .folder-left {
-  margin-top:22px;
-  padding:clamp(18px,2.6vw,34px);
-  border:1px solid #ad8052;
-  border-radius:3px;
-  background:var(--noise),#e7c99b;
-  background-blend-mode:multiply;
-  box-shadow:3px 7px 0 #a87c4d,7px 14px 22px #110a08ad;
+body[data-game="geo"]:has(.archive-home) .geo-wrap {
+  max-width:1770px;
+  padding:9px clamp(14px,2.4vw,40px) 25px;
 }
-body[data-game="geo"] .folder-tab {
-  top:-24px;
-  left:-1px;
-  padding:5px 16px;
-  border-radius:6px 9px 0 0;
-  background:#d5ad78;
-  font-size:12px;
+body[data-game="geo"]:has(.archive-home) .top {
+  min-height:46px;
+  padding-bottom:7px;
 }
-body[data-game="geo"] .folder-page h1 {
-  max-width:none;
+.archive-home {
+  --archive-cream:#ffebcd;
+  --archive-rim:#d19a61;
+  --archive-wood:#3f2315 url('assets/case-archive/walnut.webp');
+  --archive-copper:linear-gradient(155deg,#a65b38,#87391e 70%,#692510);
+  color:var(--archive-cream);
+  padding-top:clamp(18px,1.35vw,23px);
+}
+.archive-heading {margin:0 0 clamp(16px,1.1vw,19px) clamp(6px,2.25vw,38px)}
+.archive-heading h1 {
   margin:0;
-  font:800 clamp(35px,4.1vw,62px)/1.04 Montserrat,sans-serif;
-  letter-spacing:-.035em;
+  color:inherit;
+  font:italic 850 clamp(38px,5vw,84px)/1.01 Montserrat,sans-serif;
+  letter-spacing:-.043em;
+  text-wrap:balance;
 }
-body[data-game="geo"] .folder-page .lead {margin:14px 0 0;font-size:16px;line-height:1.55;color:#452f20}
-body[data-game="geo"] .stamp-secret {margin:0 0 15px;padding:4px 8px;font-size:11px;color:#873923}
-body[data-game="geo"] .detective-scene {margin:24px 2px 4px;padding:6px;transform:rotate(-3deg)}
-body[data-game="geo"] .detective-scene img {height:auto;aspect-ratio:1.85;object-fit:cover}
-body[data-game="geo"] .folder-right {color:#fae5c5}
-body[data-game="geo"] .folder-right h2 {margin:0 0 12px;color:inherit;font:750 18px/1.25 Montserrat,sans-serif}
-body[data-game="geo"] .packs {grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px;margin-top:22px}
-body[data-game="geo"] .pack {
+.archive-heading h2 {
+  margin:5px 0 0;
+  color:inherit;
+  font:550 clamp(16px,1.65vw,28px)/1.25 Montserrat,sans-serif;
+}
+.archive-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(253px,24vw,392px);
+  align-items:start;
+  gap:clamp(16px,2.3vw,38px);
+}
+.archive-rack {
+  padding:clamp(29px,2.85vw,48px) clamp(11px,1.45vw,24px) clamp(15px,1.8vw,30px);
+  border:1px solid #794a2d;
+  border-radius:7px 7px 3px 3px;
+  background:linear-gradient(#1b0e06b3,#27140738 37%,#170b06ad),var(--archive-wood);
+  background-size:cover;
+  box-shadow:inset 0 3px #d598605e,inset 0 0 0 6px #663a1e,0 12px 23px #120803b3;
+}
+.archive-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(31px,3.05vw,52px) clamp(9px,1vw,17px);
+  position:relative;
+  isolation:isolate;
+}
+.archive-grid::before {
+  content:'';
+  position:absolute;
+  z-index:-1;
+  inset-inline:calc(-1 * clamp(6px,1vw,16px));
+  top:50%;
+  height:clamp(9px,1.2vw,19px);
+  transform:translateY(-50%);
+  background:var(--archive-wood) center / 100% auto no-repeat;
+  border-radius:2px;
+  box-shadow:inset 0 1px #e7ab736e,0 4px 5px #160903;
+}
+.archive-file {
+  --file-wash:#f8deb18c;
   position:relative;
   min-width:0;
-  min-height:78px;
-  align-content:center;
-  padding:13px 10px;
-  border:1px solid #a88052;
-  border-radius:0 5px 5px 5px;
-  background:var(--noise),#e9c998;
-  background-blend-mode:multiply;
-  color:#342319;
-  cursor:pointer;
-  box-shadow:2px 4px 0 #805638,4px 7px 10px #170e0899;
+  aspect-ratio:1.28;
+  container-type:inline-size;
+  isolation:isolate;
+  color:#23130d;
+  rotate:-1.3deg;
+  transition:transform .19s ease;
 }
-body[data-game="geo"] .pack input {position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-body[data-game="geo"] .file-tab {
+.archive-file:nth-child(3n+2) {rotate:.65deg}
+.archive-file:nth-child(3n+3) {rotate:1deg}
+.archive-file:has([data-pack="europe"]) {
+  --file-wash:#192920bd;
+  color:#fff0d4;
+  text-shadow:0 1px 3px #101b14;
+}
+.archive-file:has([data-pack="all"]) {--file-wash:#f8deb1c4}
+.archive-file input {
   position:absolute;
-  top:-12px;
-  left:-1px;
-  padding:2px 14px;
-  border:1px solid #a88052;
+  inset:0;
+  z-index:2;
+  width:100%;
+  height:100%;
+  margin:0;
+  opacity:0;
+  cursor:pointer;
+}
+.archive-tab {
+  position:absolute;
+  inset:-5% 3% 55% 3%;
+  background:var(--noise),linear-gradient(175deg,#e1c096,#b48556);
+  border:1px solid #d6ad81;
+  border-radius:9px 10px 0 0;
+  box-shadow:0 -4px 0 -2px #ad8460,0 -8px 0 -4px #69503b;
+  rotate:-.8deg;
+}
+.archive-tab::before {
+  content:'';
+  position:absolute;
+  inset:-10% 62% 83% 0;
+  background:var(--noise),#dfbc8e;
+  border:1px solid #b78e61;
   border-bottom:0;
-  border-radius:4px 7px 0 0;
-  background:#d1aa72;
-  color:#4c321e;
-  font-size:11px;
-  font-weight:750;
+  border-radius:8px 13px 0 0;
+}
+.archive-face {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  border:1px solid #c0986e;
+  border-radius:9px 9px 7px 6px;
+  background:#dbbc93;
+  box-shadow:0 5px 10px #110701bc,inset 0 0 0 2px #ffd0a33d;
+}
+.archive-file:has([data-pack="europe"]) .archive-face {background:#293a31}
+.archive-face img {
+  position:absolute;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 55%;
+}
+.archive-face::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(var(--file-wash) 12%,transparent 55%);
   pointer-events:none;
 }
-body[data-game="geo"] .pack:has(:checked) {background-color:#fff0cb;border-color:#b05f42;box-shadow:inset 4px 0 #973e2a,2px 4px 0 #805638}
-body[data-game="geo"] .pack:has(:checked) .file-tab {background:#953e2b;color:#fff3db;border-color:#b05f42}
-body[data-game="geo"] .pack b {margin:0;font:750 16px/1.2 Montserrat,sans-serif;overflow-wrap:anywhere}
-body[data-game="geo"] .pack small {font-size:13px;color:#513923}
-body[data-game="geo"] .setup-row {display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;margin-top:24px}
-body[data-game="geo"] .setup-row>div {min-width:0}
-body[data-game="geo"] .setup-row h2 {font-size:15px;margin-bottom:8px}
-body[data-game="geo"] .rounds,body[data-game="geo"] .modes {gap:6px}
-body[data-game="geo"] .rounds button,
-body[data-game="geo"] .modes button {min-width:44px;min-height:44px;padding:8px 11px;border-radius:3px;font:650 15px/1.25 Montserrat,sans-serif}
-body[data-game="geo"] .modes button {flex:1 1 auto}
-body[data-game="geo"] .folder-right #startBtn {width:100%;margin-top:18px;min-height:51px;font-size:17px}
-body[data-game="geo"] .desk button:focus-visible,
-body[data-game="geo"] .pack:has(:focus-visible) {outline:3px solid #ffe1a8;outline-offset:4px}
-@media(max-width:900px) {
-  body[data-game="geo"] .desk .folder {padding:30px}
-  body[data-game="geo"] .setup-row {grid-template-columns:1fr;gap:12px}
+.archive-title {
+  position:absolute;
+  z-index:1;
+  inset:8% 17% auto 8%;
+  display:grid;
+  gap:4px;
+  font-style:italic;
+  line-height:1.03;
+  overflow-wrap:anywhere;
 }
-@media(max-width:680px) {
-  body[data-game="geo"] .desk .folder {grid-template-columns:1fr;padding:16px;gap:26px}
-  body[data-game="geo"] .folder-left {padding:18px}
-  body[data-game="geo"] .detective-scene {display:none}
-  body[data-game="geo"] .packs {grid-template-columns:repeat(2,minmax(0,1fr))}
-  body[data-game="geo"] .setup-row {grid-template-columns:1fr 1fr}
-  body[data-game="geo"] .modes button {padding-inline:7px}
+.archive-title b {font-size:clamp(16px,11.3cqw,45px);font-weight:850;letter-spacing:-.028em}
+.archive-title small {font-size:clamp(11px,6.1cqw,26px);font-weight:690}
+.archive-file:has(:checked) .archive-face {
+  border-color:#ffdc91;
+  box-shadow:0 0 0 2px #eebc66,0 0 15px #e99e3c51,0 7px 12px #160700;
 }
-@media(max-width:360px) {
-  body[data-game="geo"] .setup-row {grid-template-columns:1fr}
+.archive-file:has(:checked) .archive-face::after {
+  content:'';
+  position:absolute;
+  z-index:1;
+  top:9%;
+  right:7%;
+  width:clamp(12px,6.2cqw,23px);
+  height:clamp(6px,3.4cqw,12px);
+  border:solid #ffe2a2;
+  border-width:0 0 3px 3px;
+  transform:rotate(-45deg);
+  filter:drop-shadow(1px 2px 1px #351708);
+}
+.archive-home button:focus-visible,
+.archive-file:has(:focus-visible) .archive-face {outline:3px solid #fff3ca;outline-offset:4px}
+@media (hover:hover) {
+  .archive-file:hover {transform:translateY(-3px)}
+}
+.archive-console {
+  display:grid;
+  min-width:0;
+  gap:clamp(12px,1.18vw,22px);
+  margin-top:clamp(-57px,-3.3vw,-30px);
+}
+.archive-globe {
+  width:100%;
+  height:clamp(182px,21.2vw,356px);
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 11px 8px #170e08a6);
+  pointer-events:none;
+}
+.archive-console .setup-row {display:grid;gap:clamp(16px,1.4vw,23px)}
+.archive-console .setup-row h2 {
+  margin:0 0 8px;
+  color:inherit;
+  font:550 clamp(16px,1.35vw,23px)/1.2 Montserrat,sans-serif;
+}
+.archive-console .rounds,.archive-console .modes {display:flex;gap:8px;flex-wrap:wrap}
+.archive-console :is(.rounds,.modes) button {
+  flex:1 1 auto;
+  min-width:44px;
+  min-height:44px;
+  padding:6px clamp(7px,1vw,17px);
+  border:1px solid #edc090;
+  border-radius:999px;
+  background:#27170fdf;
+  color:var(--archive-cream);
+  font:550 clamp(14px,1.3vw,22px)/1.2 Montserrat,sans-serif;
+}
+.archive-console :is(.rounds,.modes) button:hover {background:#46301e}
+.archive-console :is(.rounds,.modes) button.on {
+  background:var(--archive-copper);
+  box-shadow:inset 0 0 0 1px #ffd89a46,0 2px 8px #36150a;
+}
+.archive-home .archive-console #startBtn {
+  width:100%;
+  margin:0;
+  min-height:clamp(53px,4.7vw,80px);
+  padding:9px 16px;
+  background:var(--noise),var(--archive-copper);
+  border:1px solid #d38c57;
+  border-radius:clamp(12px,1.5vw,25px);
+  color:var(--archive-cream);
+  font:italic 830 clamp(22px,2.5vw,43px)/1.1 Montserrat,sans-serif;
+  box-shadow:inset 0 1px 0 #f5bc8a77,0 7px 10px #1d0d06a8;
+}
+.archive-home .archive-console #startBtn:hover {background:linear-gradient(145deg,#b96e44,#8f3a20)}
+.archive-console .team {margin:0}
+.archive-console .agent {border:1px solid #a87a51}
+.archive-console .agent-add .btn {color:var(--archive-cream)}
+@media(max-width:850px) {
+  .archive-layout {grid-template-columns:1fr}
+  .archive-console {
+    max-width:460px;
+    width:100%;
+    margin:4px auto 0;
+  }
+  .archive-console .setup-row {grid-template-columns:1fr 1.15fr;gap:13px}
+  .archive-globe {order:1;height:160px;margin-top:8px}
+}
+@media(max-width:570px) {
+  .archive-grid {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px}
+  .archive-grid::before {display:none}
+  .archive-title {inset-inline:8% 14%}
+  .archive-file:has(:checked) .archive-face::after {top:5%;right:5%;border-width:0 0 2px 2px}
+  .archive-rack {box-shadow:inset 0 2px #d598605e,inset 0 0 0 4px #663a1e,0 12px 23px #120803b3}
+  .archive-heading h1 {font-size:clamp(33px,9vw,54px);text-wrap:initial}
+  .archive-heading h2 {margin-top:5px}
+}
+@media(max-width:430px) {
+  .archive-console .setup-row {grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce) {
-  body[data-game="geo"] .pack:hover {transform:none}
+  .archive-file {transition:none}
+  .archive-file:hover {transform:none}
 }
