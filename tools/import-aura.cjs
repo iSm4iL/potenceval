@@ -8,7 +8,7 @@ const { createRequire } = require('node:module');
 
 const workspace = path.resolve(__dirname, '..');
 const destination = path.join(workspace, 'aura');
-const source = 'D:/Claude/cursed-aura-survivors';
+const source = path.resolve(process.env.AURA_SOURCE || path.join(workspace, '../ca-terrain-boots-187'));
 const upstreamRequire = createRequire(path.join(source, 'build.js'));
 const { minify } = upstreamRequire('terser');
 const { assembleSource } = upstreamRequire('./assemble.js');
@@ -16,8 +16,8 @@ const { publicAsset, assertPublicText } = upstreamRequire('./tools/publication-s
 const textAsset = /\.(?:html|webmanifest|js|css|json|svg|txt)$/i;
 const maxFileBytes = 100 * 1024 * 1024;
 const hostTranslations = {
-  'WASD / стрелки — движение, ESC — пауза. Собирай кристаллы опыта, чтобы усиливаться. Цель: продержись до {time} и зачисти арену стражей.': 'WASD / arrow keys to move, ESC to pause. Collect XP crystals to grow stronger. Goal: survive until {time} and clear the guardian arena.',
-  'Джойстик — движение, ❙❙ вверху справа — пауза. Собирай кристаллы опыта, чтобы усиливаться. Цель: продержись до {time} и зачисти арену стражей.': 'Use the joystick to move and ❙❙ at the top right to pause. Collect XP crystals to grow stronger. Goal: survive until {time} and clear the guardian arena.'
+  'WASD / стрелки — движение, ESC — пауза. Собирай кристаллы опыта, чтобы усиливаться.': 'WASD / arrow keys to move, ESC to pause. Collect XP crystals to grow stronger.',
+  'Джойстик — движение, ❙❙ вверху справа — пауза. Собирай кристаллы опыта, чтобы усиливаться.': 'Use the joystick to move and ❙❙ at the top right to pause. Collect XP crystals to grow stronger.'
 };
 
 // Read the actual release filter, so later imports cannot silently widen it.
