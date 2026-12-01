@@ -1,4 +1,4 @@
-import { $, esc, LS, toast, confetti, A, SPRING, nudge } from '../shared/kit.js';
+import { $, esc, LS, toast, confetti, A, nudge } from '../shared/kit.js';
 import { PACKS, COUNTRIES, t, lang, countryCount, localizeWorld } from './i18n.js?v=clues-20261112';
 import { WORLD as WORLD_RU, SHAPES } from './atlas.js?v=clues-20261025';
 import { PHOTOS, PERSON_PHOTOS, PERSON_DEPICTIONS } from './photos.js?v=clues-20261112';
@@ -174,13 +174,13 @@ function renderRound() {
 }
 function renderMenu() {
   const r=game.round,c=byId.get(r.id),focusKey=document.activeElement?.dataset?.clue;
-  const tilt={fact1:-.5,fact2:1,phrase:-1,food:1,walk:-1,money:-1,person:1,brand:.5};
-  $('#clueMenu').innerHTML='<svg class="threads" id="threads" aria-hidden="true"></svg>'+CLUES.map((cl,index)=>{
+  const tilt={fact1:-1.6,fact2:1.5,phrase:1.1,food:-2,walk:1,money:1.6,person:2.1,brand:1.4};
+  $('#clueMenu').innerHTML='<svg class="threads" id="threads" aria-hidden="true"></svg>'+CLUES.map(cl=>{
     const absent=r.unavailable.includes(cl.key),open=!absent&&(r.open.includes(cl.key)||r.done),price=cluePrice(r,cl.key);
     let detail=absent?t('Недоступно','Unavailable'):r.score<price&&!open?t(`Нужно ${price}`, `${price} points needed`):open?t('Рассмотреть','Inspect'):t(`Открыть за ${price}`, `Open for ${price}`);
     const textOnly=cl.key==='food'&&!PHOTOS[c.food[1]]&&!FOOD_ART[c.id];
     if(textOnly&&!open)detail+=t(' · без фото',' · text only');
-    return `<div class="clue clue-${cl.key}${open?' open':''}${absent?' unavailable':''}${freshClue===cl.key?' just-opened':''}" data-key="${cl.key}" style="--tilt:${tilt[cl.key]}deg"><span class="pin" aria-hidden="true"></span><div class="clue-inner"><button class="side back" tabindex="${open?-1:0}" aria-hidden="${open}" data-clue="${cl.key}" ${absent||(!open&&!canOpen(r,cl.key))?'disabled':''} aria-label="${esc(cl.label)}, ${detail}"><span class="back-ic">${clueIcon(cl.key)}</span><span class="clue-label"><b>${esc(cl.label)}</b><span class="price">${absent?t("Нет данных","Unavailable"):t(`−${price} очков`, `−${price} pts`)}${textOnly&&!absent?t(" · без фото"," · text only"):""}</span></span><span class="clue-index" aria-hidden="true">0${index+1}</span></button><div class="side front" aria-hidden="${!open}">${open&&!absent?`<div class="evidence-sheet"><div class="evidence-tab"><span>0${index+1} / ${esc(cl.label)}</span></div>${evidenceHTML(cl.key)}</div>`:'<div class="empty-note"></div>'}</div></div>${open&&!absent?`<button class="inspect-note" data-clue="${cl.key}" aria-label="${t('Рассмотреть','Inspect')}: ${esc(cl.label)}"></button>`:''}</div>`;
+    return `<div class="clue clue-${cl.key}${open?' open':''}${absent?' unavailable':''}${freshClue===cl.key?' just-opened':''}" data-key="${cl.key}" style="--tilt:${tilt[cl.key]}deg"><span class="pin" aria-hidden="true"></span><div class="clue-inner"><button class="side back" tabindex="${open?-1:0}" aria-hidden="${open}" data-clue="${cl.key}" ${absent||(!open&&!canOpen(r,cl.key))?'disabled':''} aria-label="${esc(cl.label)}, ${detail}"><span class="back-ic">${clueIcon(cl.key)}</span><span class="clue-label"><b>${esc(cl.label)}</b><span class="price">${absent?t("Нет данных","Unavailable"):t(`−${price} очков`, `−${price} pts`)}${textOnly&&!absent?t(" · без фото"," · text only"):""}</span></span></button><div class="side front" aria-hidden="${!open}">${open&&!absent?`<div class="evidence-sheet"><div class="evidence-tab">${esc(cl.label)}</div>${evidenceHTML(cl.key)}</div>`:'<div class="empty-note"></div>'}</div></div>${open&&!absent?`<button class="inspect-note" data-clue="${cl.key}" aria-label="${t('Рассмотреть','Inspect')}: ${esc(cl.label)}"></button>`:''}</div>`;
   }).join('')+`<div class="suspect${r.done?' open':''}" id="suspect"><span class="pin" aria-hidden="true"></span><div class="suspect-inner"><div class="side suspect-front" aria-hidden="${r.done}"><b>?</b><span>${t("Искомая страна","Unknown country")}</span></div><div class="side suspect-back" aria-hidden="${!r.done}">${r.done?shape(c.id):''}<b>${r.done?esc(c.name):''}</b></div></div></div>`;
   $('#clueMenu').querySelectorAll('img').forEach(img=>img.onerror=()=>img.remove());
   if(focusKey){const note=$('#clueMenu').querySelector(`[data-key="${focusKey}"]`);(note?.querySelector('.inspect-note')||note?.querySelector('.back'))?.focus({preventScroll:true});}
@@ -189,12 +189,30 @@ function renderMenu() {
   $('#clueMenu').querySelectorAll('.clue,#suspect').forEach(el=>boardObserver.observe(el));
   requestAnimationFrame(drawThreads);
 }
-function drawThreads(){
-  const board=$('#clueMenu'),svg=$('#threads'),sus=$('#suspect');if(!board||!svg||!sus)return;
-  const rect=svg.getBoundingClientRect();
-  const pin=el=>{const r=el.querySelector('.pin').getBoundingClientRect();return [r.left+r.width/2-rect.left,r.top+r.height/2-rect.top];};
-  const [sx,sy]=pin(sus);svg.setAttribute('viewBox',`0 0 ${rect.width} ${rect.height}`);
-  svg.innerHTML=[...board.querySelectorAll('.clue.open:not(.unavailable)')].map(el=>{const [x,y]=pin(el);return `<path pathLength="1" d="M${x} ${y} Q${(x+sx)/2} ${(y+sy)/2+20} ${sx} ${sy}"/>`;}).join('');
+function drawThreads() {
+  const board = $('#clueMenu'), svg = $('#threads'), target = $('#suspect');
+  if (!board || !svg || !target) return;
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const pin = el => {
+    const r = el.querySelector('.pin').getBoundingClientRect();
+    return [r.left + r.width / 2 - rect.left, r.top + r.height / 2 - rect.top];
+  };
+  const [targetX, targetY] = pin(target);
+  svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+  for (const clue of board.querySelectorAll('.clue.open:not(.unavailable)')) {
+    const [x, y] = pin(clue);
+    let thread = svg.querySelector(`[data-thread="${clue.dataset.key}"]`);
+    if (!thread) {
+      thread = document.createElementNS(svg.namespaceURI, 'path');
+      thread.dataset.thread = clue.dataset.key;
+      thread.setAttribute('pathLength', '1');
+      if (clue.classList.contains('just-opened')) thread.classList.add('thread-new');
+      svg.appendChild(thread);
+    }
+    const slack = Math.min(20, Math.hypot(targetX - x, targetY - y) * .1);
+    thread.setAttribute('d', `M${x} ${y} Q${(x + targetX) / 2} ${(y + targetY) / 2 + slack} ${targetX} ${targetY}`);
+  }
 }
 const boardObserver=new ResizeObserver(()=>requestAnimationFrame(drawThreads));
 addEventListener('resize',()=>requestAnimationFrame(drawThreads));

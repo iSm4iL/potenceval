@@ -155,22 +155,21 @@ body[data-game="geo"] .walk-view{min-width:200px;min-height:200px;overflow:hidde
 /* Crop the embed's address row above the viewport. Google's credits stay at the bottom. */
 body[data-game="geo"] #walkFrame{position:absolute;top:-74px;height:calc(100% + 74px)}
 
-/* The case board: numbered evidence slips, a lead sheet and a pinned target. */
-@font-face {
-  font-family:Montserrat,sans-serif;
-  src:url('../shared/fonts/golos-text.ttf') format('truetype');
-  font-weight:400 900;
-  font-display:swap;
-}
-
 /* The shared theme and older game sheets assign different families to individual controls. */
 body.club-theme[data-game="geo"],
 body.club-theme[data-game="geo"] * {
   font-family:Montserrat,sans-serif!important;
 }
 body[data-game="geo"] .geo-wrap {max-width:1700px;padding-inline:clamp(10px,1.5vw,24px)}
+body[data-game="geo"].is-investigating {
+  background:linear-gradient(180deg,#10090621,#180a05a8) fixed,
+    #21130b url('assets/case-archive/room.webp') center top / cover no-repeat fixed;
+}
 body[data-game="geo"] .case {
-  grid-template-columns:minmax(0,1fr) clamp(270px,22vw,320px);
+  --report-paper:url('assets/case-board/report-paper.webp');
+  --envelope-paper:url('assets/case-board/folded-envelope.webp');
+  --case-copper:linear-gradient(155deg,#ae5f39,#873a21 72%,#682810);
+  grid-template-columns:minmax(0,1fr) clamp(285px,23vw,370px);
   gap:clamp(12px,1.6vw,24px);
   margin-top:21px;
   padding-bottom:0;
@@ -182,41 +181,50 @@ body[data-game="geo"] .frame {
 }
 body[data-game="geo"] .plaque {
   position:absolute;
-  inset:0 auto auto clamp(16px,4vw,58px);
+  inset:0 auto auto clamp(16px,3vw,49px);
   transform:none;
   margin:0;
-  padding:6px 10px;
-  background:#251a14;
-  color:#efc78e;
-  box-shadow:inset 0 0 0 1px #6d5038;
-  text-shadow:none;
-  font:700 12px/1.3 Montserrat,sans-serif;
+  padding:7px 21px;
+  border:1px solid #e8ba74;
+  border-radius:4px;
+  background:linear-gradient(170deg,#eac68c,#bf853e 58%,#9c652c);
+  color:#27140a;
+  box-shadow:0 3px 6px #260d07, inset 0 0 0 2px #773d1b55;
+  text-shadow:0 1px #f4c989;
+  font:800 clamp(12px,1.1vw,18px)/1.2 Montserrat,sans-serif;
 }
-body[data-game="geo"] .plaque::before,
-body[data-game="geo"] .plaque::after {display:none}
 body[data-game="geo"] .board {
-  --card-height:132px;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  --card-height:clamp(112px,17vh,164px);
+  grid-template-columns:minmax(0,1fr) minmax(0,.82fr) minmax(0,1.27fr) minmax(0,.94fr);
   grid-template-areas:'fact1 fact1 fact2 brand' 'phrase sus sus person' 'food walk walk money';
   align-items:center;
-  gap:clamp(14px,1.4vw,24px);
-  padding:clamp(18px,1.8vw,30px);
-  border:clamp(12px,2vw,30px) solid transparent;
+  gap:clamp(20px,3.8vh,38px) clamp(14px,2vw,32px);
+  padding:clamp(24px,3.8vh,39px) clamp(17px,2.1vw,34px) clamp(16px,2.2vw,36px);
+  border:clamp(15px,1.6vw,27px) solid transparent;
   border-image:url('assets/investigation-board.png') 54 fill / 1 / 0 stretch;
   background:none;
   box-shadow:0 16px 30px #0007;
 }
+body[data-game="geo"] .board::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,#40241760,#321408a8 80%);
+  box-shadow:inset 0 0 22px #2f150bb0;
+  pointer-events:none;
+}
 body[data-game="geo"] .clue {
   max-width:none;
-  --stock:#f3dfa1;
+  --stock:#fff1d2;
   --ink-accent:#6d3728;
 }
-body[data-game="geo"] .clue-phrase {--stock:#e9c9ad;--ink-accent:#793d3b}
-body[data-game="geo"] .clue-food {--stock:#eed4a9;--ink-accent:#794522}
-body[data-game="geo"] .clue-money {--stock:#d7dec0;--ink-accent:#365442}
-body[data-game="geo"] .clue-walk {--stock:#d9dfd0;--ink-accent:#3a544f}
-body[data-game="geo"] .clue-person {--stock:#dfd4bf;--ink-accent:#52483d}
-body[data-game="geo"] .clue-brand {grid-area:brand;--stock:#ead8b8;--ink-accent:#69462f}
+body[data-game="geo"] :is(.clue-fact1,.clue-fact2.open) {--card-height:clamp(154px,23vh,220px)}
+body[data-game="geo"] .clue-phrase {--stock:#f1d0c0;--ink-accent:#683c40}
+body[data-game="geo"] .clue-food {--stock:#f3d9b1;--ink-accent:#713e21}
+body[data-game="geo"] .clue-money {--stock:#d7dec3;--ink-accent:#315147}
+body[data-game="geo"] .clue-walk {--stock:#d6dcc3;--ink-accent:#34564c}
+body[data-game="geo"] .clue-person {--stock:#f4e3c8;--ink-accent:#574233;--card-height:clamp(132px,19vh,186px)}
+body[data-game="geo"] .clue-brand {grid-area:brand;--stock:#f2dec0;--ink-accent:#69462f}
 .evidence-brand h2 {overflow-wrap:anywhere}
 .brand-mark {width:100%}
 .brand-mark .photo-zoom {
@@ -235,58 +243,92 @@ body[data-game="geo"] .board .front>*,
 body[data-game="geo"] .board .back {min-height:var(--card-height);height:100%}
 body[data-game="geo"] .back,
 body[data-game="geo"] .evidence-sheet {
-  border:1px solid #61492f80;
-  border-radius:0;
-  background:var(--noise),linear-gradient(145deg,#fff5ce70,transparent 58%,#a26a1f25),var(--stock);
-  background-blend-mode:multiply,normal;
-  box-shadow:2px 6px 9px #21150f75;
+  border:1px solid #70492799;
+  border-radius:3px;
+  background:var(--report-paper) center / 100% 100% no-repeat,var(--stock);
+  background-blend-mode:luminosity;
+  box-shadow:3px 7px 12px #160903a1;
   color:#35271e;
 }
 body[data-game="geo"] .back {
   display:grid;
   grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
   align-content:center;
-  gap:9px;
-  padding:20px 12px 14px;
+  gap:clamp(7px,.85vw,14px);
+  padding:20px clamp(8px,1vw,17px) 12px;
   text-align:left;
+}
+body[data-game="geo"] .clue:not(.clue-fact2) .back {
+  background-image:var(--envelope-paper);
+  padding-top:clamp(25px,3.2vh,33px);
+}
+body[data-game="geo"] .clue-person .back {
+  grid-template-columns:1fr;
+  justify-items:center;
+  text-align:center;
+  gap:4px;
+  box-shadow:3px 7px 12px #160903a1,3px -3px #be9e77,6px -6px #947450;
+}
+body[data-game="geo"] .clue-person .back b {text-align:center}
+@media(min-width:761px) {
+  body[data-game="geo"] .clue-walk .back {grid-template-columns:auto auto}
 }
 body[data-game="geo"] .back:hover:not(:disabled) {transform:translateY(-3px);box-shadow:2px 7px 11px #21150f85}
 body[data-game="geo"] .back .back-ic {
-  width:clamp(34px,3.5vw,42px);
-  height:clamp(34px,3.5vw,42px);
-  border:1px solid currentColor;
-  border-radius:4px;
+  width:clamp(27px,2.7vw,44px);
+  height:clamp(27px,2.7vw,44px);
+  border:0;
   color:var(--ink-accent);
 }
-body[data-game="geo"] .clue-icon {width:32px;height:32px}
-body[data-game="geo"] .back b {display:block;text-align:left;font:750 clamp(17px,1.6vw,19px)/1.2 Montserrat,sans-serif;overflow-wrap:anywhere}
+body[data-game="geo"] .clue-icon {width:100%;height:100%}
+body[data-game="geo"] .back b {display:block;text-align:left;font:italic 780 clamp(14px,1.55vw,24px)/1.1 Montserrat,sans-serif;overflow-wrap:anywhere}
 body[data-game="geo"] .back .price {
-  display:block;
-  margin:5px 0 0;
-  padding:0;
+  display:inline-block;
+  margin:6px 0 0;
+  padding:3px 6px;
+  border:1px solid #78533880;
+  border-radius:4px;
   background:none;
   text-align:left;
-  font:650 14px/1.3 Montserrat,sans-serif;
-  color:#624431;
+  font:650 clamp(11px,1vw,15px)/1.25 Montserrat,sans-serif;
+  color:#402b1d;
 }
-.clue-index {position:absolute;top:4px;right:7px;color:var(--ink-accent);font:700 10px/1 monospace}
 body[data-game="geo"] .clue .pin,
-body[data-game="geo"] .suspect .pin {top:-5px;opacity:1}
+body[data-game="geo"] .suspect .pin {
+  top:5px;
+  width:clamp(11px,1.1vw,17px);
+  height:clamp(11px,1.1vw,17px);
+  margin:0;
+  transform:translateX(-50%);
+  opacity:1;
+  pointer-events:none;
+}
+body[data-game="geo"] .clue:not(.open) .pin {
+  background:radial-gradient(circle at 34% 26%,#ffe4a0,#ba7f32 40%,#654013 82%);
+  box-shadow:0 2px 4px #2b0d05bb,inset 0 0 0 1px #c49755;
+}
+body[data-game="geo"] .clue.open .pin,
+body[data-game="geo"] .suspect .pin {background:radial-gradient(circle at 31% 25%,#ef917e,#9d2629 45%,#580d16 83%)}
+body[data-game="geo"] .clue:is(.clue-fact1,.clue-fact2).open .pin {top:auto;bottom:7px}
+body[data-game="geo"] .clue-fact1.open .pin {left:93%}
+body[data-game="geo"] .clue-fact2.open .pin {left:8%}
 body[data-game="geo"] .clue .front {height:100%}
 body[data-game="geo"] .evidence-tab {
-  margin:0 14px;
-  padding:8px 0;
-  border-bottom:1px solid #68473244;
+  margin:0 clamp(12px,1.4vw,24px);
+  padding:clamp(10px,1.1vw,17px) 0 0;
   color:var(--ink-accent);
-  font:750 13px/1.3 Montserrat,sans-serif;
+  font:italic 800 clamp(14px,1.32vw,23px)/1.15 Montserrat,sans-serif;
 }
 body[data-game="geo"] .board .evidence-content {
   min-height:0;
-  padding:12px 14px 16px!important;
+  padding:10px clamp(12px,1.4vw,24px) 16px!important;
   background:none;
 }
+body[data-game="geo"] .board :is(.clue-fact1,.clue-fact2) .evidence-content {padding-bottom:26px!important}
 body[data-game="geo"] .board .evidence-content .fact-text {
-  font:600 18px/1.45 Montserrat,sans-serif!important;
+  font:600 clamp(14px,1.27vw,22px)/1.43 Montserrat,sans-serif!important;
+  color:#35251a;
 }
 body[data-game="geo"] .board .evidence-content h2 {font-size:19px!important;overflow-wrap:anywhere}
 body[data-game="geo"] .board .evidence-content p {font-size:15px!important;overflow-wrap:anywhere}
@@ -308,43 +350,77 @@ body[data-game="geo"] .board .banknote-photo {max-height:112px}
 body[data-game="geo"] .evidence-money .currency-symbol {color:#365442}
 body[data-game="geo"] .evidence-walk .street-symbol {display:block;color:#3a544f}
 body[data-game="geo"] .evidence-walk .btn {min-height:44px;font-size:15px;white-space:normal}
-body[data-game="geo"] .suspect {align-self:center;width:min(100%,176px);transform:rotate(2deg)}
+body[data-game="geo"] .suspect {align-self:center;width:min(80%,306px);transform:rotate(-3.2deg)}
 body[data-game="geo"] .suspect-front,
 body[data-game="geo"] .suspect-back {
-  padding:12px 8px;
-  border-radius:4px;
-  background:var(--noise),#e5bd7c;
-  background-blend-mode:multiply;
-  box-shadow:2px 5px 9px #21150f85;
+  padding:23px 10px 12px;
+  border:1px solid #714721;
+  border-radius:3px;
+  background:var(--envelope-paper) center / 100% 100% no-repeat,#e5bd7c;
+  box-shadow:3px 8px 15px #1a0905b0;
 }
-body[data-game="geo"] .suspect-front {height:140px}
-body[data-game="geo"] .suspect-front b {font-size:59px}
-body[data-game="geo"] .suspect-front b::after {width:73px;height:65px;margin:-34px 0 0 -37px}
-body[data-game="geo"] .suspect-front span {font:750 12px/1.2 Montserrat,sans-serif;border:0;text-align:center}
+body[data-game="geo"] .suspect-front {height:clamp(130px,21vh,209px);gap:7px;color:#74291b}
+body[data-game="geo"] .suspect-front b {
+  display:grid;
+  place-items:center;
+  width:1.55em;
+  aspect-ratio:1;
+  border:3px double #8a4023;
+  border-radius:50%;
+  font-size:clamp(41px,5.1vw,71px);
+  color:inherit;
+}
+body[data-game="geo"] .suspect-front b::after {display:none}
+body[data-game="geo"] .suspect-front span {margin:0;font:italic 800 clamp(15px,1.5vw,25px)/1.12 Montserrat,sans-serif;border:0;text-align:center;color:#612b1a}
 body[data-game="geo"] .suspect-back b {font:750 15px/1.2 Montserrat,sans-serif;overflow-wrap:break-word;min-width:0;max-width:100%}
 body[data-game="geo"] .notebook {
-  margin:0;
-  padding:17px;
-  border:1px solid #a98156;
-  border-top:5px solid #905538;
-  border-radius:6px;
-  background:var(--noise),#f2e2c2;
-  background-blend-mode:multiply;
-  box-shadow:0 12px 24px #0006;
+  margin:clamp(12px,6vh,60px) 0 0;
+  padding:clamp(17px,1.6vw,27px);
+  border:1px solid #c9a477;
+  border-radius:12px;
+  color:#392316;
+  background:linear-gradient(#fff4d63d,#fff4d625),var(--report-paper) center / 100% 100% no-repeat,#f2e2c2;
+  box-shadow:0 3px #be9b6e,1px 5px #f0cfa0,2px 7px #997247,0 9px 0 4px #432719,0 18px 24px #0008;
 }
-body[data-game="geo"] .notebook::before {display:none}
-body[data-game="geo"] .notebook h2 {font:750 22px/1.15 Montserrat,sans-serif}
-body[data-game="geo"] .notebook .round-score {border-top:1px solid #88664b50;border-bottom:1px solid #88664b50}
+body[data-game="geo"] .notebook::before {
+  display:block;
+  top:-13px;
+  left:13px;
+  right:13px;
+  height:23px;
+  background:radial-gradient(ellipse 4px 3px at 50% 86%,#332414 72%,transparent 100%) 0 0 / 22px 23px repeat-x,
+    radial-gradient(ellipse 4px 10px at 50% 43%,transparent 42%,#c19457 50%,#775027 79%,transparent 90%) 0 0 / 22px 23px repeat-x;
+  pointer-events:none;
+}
+body[data-game="geo"] .notebook h2 {font:italic 800 clamp(21px,1.75vw,29px)/1.15 Montserrat,sans-serif;letter-spacing:-.02em;color:#311b0d}
+body[data-game="geo"] .notebook .round-score {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  border-block:1px solid #88664b65;
+}
+body[data-game="geo"] .notebook .round-score strong {color:#61291c;font-size:clamp(28px,3vw,43px);white-space:nowrap}
 body[data-game="geo"] .notebook .attempts h3,
-body[data-game="geo"] .notebook #totals h3 {font-size:15px;color:#63452e}
+body[data-game="geo"] .notebook #totals h3 {font-size:15px;color:#41291a;font-weight:750}
 body[data-game="geo"] .answer-note,
 body[data-game="geo"] .attempt-head,
-body[data-game="geo"] .ranks li {font-size:14px}
+body[data-game="geo"] .ranks li {font-size:13px}
 body[data-game="geo"] .attempts li {font-size:15px}
-body[data-game="geo"] .give-up {min-height:44px;font-size:14px}
+body[data-game="geo"] .give-up {min-height:44px;font-size:14px;color:#6b3020;text-underline-offset:3px}
 body[data-game="geo"] .guess .field,
 body[data-game="geo"] .guess .btn,
 body[data-game="geo"] .guess .sugg button {min-height:44px;font-size:16px}
+body[data-game="geo"] .notebook .guess .btn.primary {
+  background:var(--case-copper);
+  border:1px solid #9b5231;
+  border-radius:10px;
+  color:#fff1d7;
+  font-style:italic;
+  font-weight:800;
+  box-shadow:inset 0 1px #f4bb8366,0 3px 5px #5a2c1744;
+}
+body[data-game="geo"] .notebook .guess .btn.primary:hover {background:#9e4d28}
 body[data-game="geo"] .viewer {
   border:1px solid #a98156;
   border-top:6px solid #905538;
@@ -374,36 +450,47 @@ body[data-game="geo"] .final {
 }
 @media (max-width:1080px) {
   body[data-game="geo"] .case {grid-template-columns:1fr;padding-bottom:84px}
-  body[data-game="geo"] .notebook {max-width:none}
+  body[data-game="geo"] .notebook {max-width:none;margin-top:8px}
 }
 @media (max-width:760px) {
   body[data-game="geo"] .board {
-    --card-height:104px;
+    --card-height:112px;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-areas:'fact1 fact1' 'fact2 phrase' 'food money' 'person walk' 'brand sus';
-    gap:12px 10px;
-    padding:28px 8px 10px;
+    grid-template-areas:'fact1 fact1' 'sus sus' 'fact2 phrase' 'food money' 'person walk' 'brand brand';
+    gap:18px 12px;
+    padding:31px 10px 15px;
     border-width:7px;
   }
-  body[data-game="geo"] .clue,
-  body[data-game="geo"] .suspect {transform:none}
-  body[data-game="geo"] .board .threads {display:none}
+  body[data-game="geo"] .clue {transform:none}
+  body[data-game="geo"] :is(.clue-fact1,.clue-fact2.open) {--card-height:112px}
+  body[data-game="geo"] .clue-fact1.open .pin {left:50%}
+  body[data-game="geo"] .clue.clue-fact2.open .pin {top:6px;bottom:auto;left:86%}
+  body[data-game="geo"] .clue-fact2.open .evidence-tab {margin-right:24px}
+  body[data-game="geo"] .clue-person {--card-height:125px}
+  body[data-game="geo"] .clue-brand {width:min(100%,230px)}
   body[data-game="geo"] .plaque {font-size:12px}
-  body[data-game="geo"] .back {gap:7px;padding:17px 8px 10px}
-  body[data-game="geo"] .back .back-ic {width:34px;height:34px}
-  body[data-game="geo"] .clue-icon {width:28px;height:28px}
-  body[data-game="geo"] .board .back b {font-size:16px!important}
-  body[data-game="geo"] .board .back .price {font-size:13px!important}
-  body[data-game="geo"] .board .evidence-content .fact-text {font-size:17px!important}
+  body[data-game="geo"] .back {gap:5px;padding:17px 8px 9px}
+  body[data-game="geo"] .back .back-ic {width:27px;height:27px}
+  body[data-game="geo"] .board .back b {font-size:15px!important}
+  body[data-game="geo"] .board .back .price {font-size:11px!important}
+  body[data-game="geo"] .board .evidence-content .fact-text {font-size:15px!important}
   body[data-game="geo"] .board .evidence-content h2 {font-size:17px!important}
   body[data-game="geo"] .board .evidence-photo {max-height:110px}
-  body[data-game="geo"] .suspect-front {height:var(--card-height)}
-  body[data-game="geo"] .suspect-front b {font-size:44px}
-  body[data-game="geo"] .suspect-front b::after {width:55px;height:50px;margin:-24px 0 0 -28px}
+  body[data-game="geo"] .suspect {width:min(74%,218px);max-width:none}
+  body[data-game="geo"] .suspect-front {height:130px;gap:5px}
+  body[data-game="geo"] .suspect-front b {font-size:41px}
 }
 @media (max-width:365px) {
   body[data-game="geo"] .back {grid-template-columns:1fr;justify-items:center}
   body[data-game="geo"] .back b,
   body[data-game="geo"] .back .price {text-align:center}
 }
-body[data-game="geo"] .board .threads path {stroke:#861b19;stroke-width:3px}
+body[data-game="geo"] .board .threads path {
+  stroke:#ca4b40;
+  stroke-width:2.6px;
+  filter:drop-shadow(0 1px 1px #461313);
+  animation:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  body[data-game="geo"] .board .threads .thread-new {animation:thread-reveal .55s ease-out both}
+}
