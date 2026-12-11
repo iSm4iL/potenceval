@@ -103,6 +103,7 @@ body.record-store { background:#0d0c14; }
 .record-store .store-tools button:not(:disabled):hover { border-color:var(--gold); color:var(--gold); }.record-store .store-tools button:disabled{opacity:.45}
 .record-store .resume-card { margin:20px 0 0; border-color:#d8aa654d; background:#201b17; }.record-store .resume-card p{color:var(--muted)}
 .record-store .music-footer { border-top:1px solid #e0bf8b1c; color:#9c8977; margin-top:20px; padding-top:13px; font-size:10px; }
+.record-store .music-playlist-link { color:#ffd599; font-size:13px; text-decoration:underline; text-underline-offset:3px; }
 .record-store .game-shell { margin:22px auto 0; max-width:1048px; }
 .record-store .round-top { border-bottom:1px solid #d8ae7526; padding-bottom:14px; }
 .record-store .round-top h1 { font-family:Montserrat,sans-serif; font-size:34px; font-weight:400; }
