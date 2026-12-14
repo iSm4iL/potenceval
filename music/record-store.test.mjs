@@ -12,7 +12,7 @@ test('shelf arrows expose every collection without wrapping past either end', ()
   const last = shelfPage(PACKS, 99);
   assert.equal(last.page, 1);
   assert.equal(last.pages, 2);
-  assert.deepEqual(last.items.map(p => p.id), ['us-hiphop', 'soundcloud', 'dead-inside', 'drill', 'hookah', 'street-36', 'repeat-hits']);
+  assert.deepEqual(last.items.map(p => p.id), ['us-hiphop', 'soundcloud', 'dead-inside', 'drill', 'hookah', 'street-36', 'repeat-hits', 'cassette-hits']);
   assert.equal(last.previous, true);
   assert.equal(last.next, false);
 });
@@ -26,7 +26,7 @@ test('catalog rerenders retain a browsed page until the selected collection chan
 
 test('a custom artist remains reachable and gets a safe shared sleeve', () => {
   const all = [...PACKS, { id: 'artist-42' }];
-  assert.equal(shelfPage(all, 1).items.at(-1).id, 'artist-42');
+  assert.equal(shelfPage(all, selectionPage(all, 'artist-42', null, 0)).items.at(-1).id, 'artist-42');
   assert.equal(recordArt('artist-42'), recordArt('new-wave'));
   assert.equal(recordArt('../secret'), recordArt('new-wave'));
   const sleeves = PACKS.map(p => recordArt(p.id));

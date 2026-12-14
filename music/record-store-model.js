@@ -1,4 +1,4 @@
-import { PACKS } from './catalog.js?v=music-covers-20261130';
+import { PACKS } from './catalog.js?v=cassette-hits-20261214';
 
 const art = new Set(PACKS.map(pack => pack.id));
 export const recordArt = id => `assets/record-store/listening-room/cover-${art.has(id) ? id : 'new-wave'}.webp`;

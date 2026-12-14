@@ -451,6 +451,16 @@
       "retrievedAt": "2026-11-19T12:55:35Z",
       "status": "fresh",
       "count": 1
+    },
+    {
+      "id": "cassette-hits",
+      "title": "Полсекунды — Кассетные хиты",
+      "url": "https://github.com/iSm4iL/potenceval/blob/main/music/data/sources.json",
+      "kind": "verified-tracks",
+      "updatedAt": "2026-12-14T12:02:54Z",
+      "retrievedAt": "2026-12-14T12:02:54Z",
+      "status": "fresh",
+      "count": 45
     }
   ],
   "tracks": [
@@ -32493,7 +32503,8 @@
       "cover": "https://cdn-images.dzcdn.net/images/cover/1f0365311a9d03c267f175e0ef79f40c/250x250-000000-80-0-0.jpg",
       "link": "https://www.deezer.com/track/538660022",
       "genres": [
-        "dad-rock"
+        "dad-rock",
+        "cassette-hits"
       ],
       "currentGenres": [],
       "sources": [
@@ -32516,6 +32527,13 @@
           "id": "player-review-dad-rock",
           "genres": [
             "dad-rock"
+          ]
+        },
+        {
+          "id": "cassette-hits",
+          "position": 45,
+          "genres": [
+            "cassette-hits"
           ]
         }
       ],
@@ -32753,7 +32771,8 @@
       "cover": "https://cdn-images.dzcdn.net/images/cover/b39e82e1e4fdaf3f08ae582e8c9565cd/250x250-000000-80-0-0.jpg",
       "link": "https://www.deezer.com/track/448260732",
       "genres": [
-        "dad-rock"
+        "dad-rock",
+        "cassette-hits"
       ],
       "currentGenres": [],
       "sources": [
@@ -32777,6 +32796,13 @@
           "genres": [
             "dad-rock"
           ]
+        },
+        {
+          "id": "cassette-hits",
+          "position": 31,
+          "genres": [
+            "cassette-hits"
+          ]
         }
       ],
       "lookupKeys": [
@@ -32799,7 +32825,8 @@
       "cover": "https://cdn-images.dzcdn.net/images/cover/72854c811a50236b48b8998221bd764e/250x250-000000-80-0-0.jpg",
       "link": "https://www.deezer.com/track/491201782",
       "genres": [
-        "dad-rock"
+        "dad-rock",
+        "cassette-hits"
       ],
       "currentGenres": [],
       "sources": [
@@ -32822,6 +32849,13 @@
           "id": "player-review-dad-rock",
           "genres": [
             "dad-rock"
+          ]
+        },
+        {
+          "id": "cassette-hits",
+          "position": 35,
+          "genres": [
+            "cassette-hits"
           ]
         }
       ],
@@ -33059,7 +33093,8 @@
       "cover": "https://cdn-images.dzcdn.net/images/cover/c2c12f6646b8bdf4d9746d3667bb4275/250x250-000000-80-0-0.jpg",
       "link": "https://www.deezer.com/track/102529050",
       "genres": [
-        "dad-rock"
+        "dad-rock",
+        "cassette-hits"
       ],
       "currentGenres": [],
       "sources": [
@@ -33082,6 +33117,13 @@
           "id": "player-review-dad-rock",
           "genres": [
             "dad-rock"
+          ]
+        },
+        {
+          "id": "cassette-hits",
+          "position": 36,
+          "genres": [
+            "cassette-hits"
           ]
         }
       ],
@@ -70036,7 +70078,9 @@
       "workKey": "14966|как на войне",
       "cover": "https://cdn-images.dzcdn.net/images/cover/e8711f89c910a96fd96c77f7dbb66c15/250x250-000000-80-0-0.jpg",
       "link": "https://www.deezer.com/track/122162702",
-      "genres": [],
+      "genres": [
+        "cassette-hits"
+      ],
       "currentGenres": [],
       "sources": [
         {
@@ -70044,6 +70088,13 @@
           "position": 1,
           "genres": [],
           "period": "популярное у Агата Кристи"
+        },
+        {
+          "id": "cassette-hits",
+          "position": 39,
+          "genres": [
+            "cassette-hits"
+          ]
         }
       ],
       "lookupKeys": [
@@ -94028,6 +94079,1292 @@
       ],
       "lookupKeys": [
         "villian|курение вредит вашему здоровью"
+      ]
+    },
+    {
+      "id": "dz-4110016851",
+      "deezerId": 4110016851,
+      "title": "Музыка нас связала",
+      "artist": "Мираж",
+      "artistIds": [
+        "4520870"
+      ],
+      "artistNames": [
+        "Мираж"
+      ],
+      "answerKey": "4520870|музыка нас связала",
+      "workKey": "4520870|музыка нас связала",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/6118dce45e4438f942ae1548d52e63e7/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/4110016851",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 1,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "мираж|музыка нас связала"
+      ]
+    },
+    {
+      "id": "dz-2248797167",
+      "deezerId": 2248797167,
+      "title": "Белые розы",
+      "artist": "Ласковый май",
+      "artistIds": [
+        "4888363"
+      ],
+      "artistNames": [
+        "Ласковый май"
+      ],
+      "answerKey": "4888363|белые розы",
+      "workKey": "4888363|белые розы",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/f576fea025d6b4c50f31fbb75f96e237/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/2248797167",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 2,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "ласковый май|белые розы"
+      ]
+    },
+    {
+      "id": "dz-129869044",
+      "deezerId": 129869044,
+      "title": "Миллион алых роз",
+      "artist": "Алла Пугачёва",
+      "artistIds": [
+        "4369158"
+      ],
+      "artistNames": [
+        "Алла Пугачёва"
+      ],
+      "answerKey": "4369158|миллион алых роз",
+      "workKey": "4369158|миллион алых роз",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/ceed5530dd5fcdd4484809c729684fe5/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/129869044",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 3,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "алла пугачева|миллион алых роз"
+      ]
+    },
+    {
+      "id": "dz-2602359612",
+      "deezerId": 2602359612,
+      "title": "Седая ночь",
+      "artist": "Ласковый май",
+      "artistIds": [
+        "4888363"
+      ],
+      "artistNames": [
+        "Ласковый май"
+      ],
+      "answerKey": "4888363|седая ночь",
+      "workKey": "4888363|седая ночь",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/484939ebedaee2bffdc75013ba0cd563/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/2602359612",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 4,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "ласковый май|седая ночь"
+      ]
+    },
+    {
+      "id": "dz-4110016861",
+      "deezerId": 4110016861,
+      "title": "Наступает ночь",
+      "artist": "Мираж",
+      "artistIds": [
+        "4520870"
+      ],
+      "artistNames": [
+        "Мираж"
+      ],
+      "answerKey": "4520870|наступает ночь",
+      "workKey": "4520870|наступает ночь",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/6118dce45e4438f942ae1548d52e63e7/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/4110016861",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 5,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "мираж|наступает ночь"
+      ]
+    },
+    {
+      "id": "dz-116117522",
+      "deezerId": 116117522,
+      "title": "American Boy",
+      "artist": "Комбинация",
+      "artistIds": [
+        "9578614"
+      ],
+      "artistNames": [
+        "Комбинация"
+      ],
+      "answerKey": "9578614|american boy",
+      "workKey": "9578614|american boy",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/32b6176d335f85df5331ca91576ff529/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/116117522",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 6,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "комбинация|american boy"
+      ]
+    },
+    {
+      "id": "dz-3397865041",
+      "deezerId": 3397865041,
+      "title": "Нажми на кнопку",
+      "artist": "Технология",
+      "artistIds": [
+        "9549990"
+      ],
+      "artistNames": [
+        "Технология"
+      ],
+      "answerKey": "9549990|нажми на кнопку",
+      "workKey": "9549990|нажми на кнопку",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/da1f25779db098643531311773711983/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/3397865041",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 7,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "технология|нажми на кнопку"
+      ]
+    },
+    {
+      "id": "dz-76106853",
+      "deezerId": 76106853,
+      "title": "Лондон, гуд бай",
+      "artist": "КАР-МЭН",
+      "artistIds": [
+        "4179065"
+      ],
+      "artistNames": [
+        "КАР-МЭН"
+      ],
+      "answerKey": "4179065|лондон гуд бай",
+      "workKey": "4179065|лондон гуд бай",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/4972a03c364d72e82d089e66a84aac2f/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/76106853",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 8,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "кар мэн|лондон гуд бай"
+      ]
+    },
+    {
+      "id": "dz-4198168532",
+      "deezerId": 4198168532,
+      "title": "Фаина",
+      "artist": "НА-НА",
+      "artistIds": [
+        "4304910"
+      ],
+      "artistNames": [
+        "НА-НА"
+      ],
+      "answerKey": "4304910|фаина",
+      "workKey": "4304910|фаина",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/5b41d1ae7499ca85a7146b1765171c13/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/4198168532",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 9,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "на на|фаина"
+      ]
+    },
+    {
+      "id": "dz-879227512",
+      "deezerId": 879227512,
+      "title": "Посмотри в глаза",
+      "artist": "Наталья Ветлицкая",
+      "artistIds": [
+        "5312820"
+      ],
+      "artistNames": [
+        "Наталья Ветлицкая"
+      ],
+      "answerKey": "5312820|посмотри в глаза",
+      "workKey": "5312820|посмотри в глаза",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/7eab32f91e205b2c2fedd28c9d88f19c/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/879227512",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 10,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "наталья ветлицкая|посмотри в глаза"
+      ]
+    },
+    {
+      "id": "dz-3851847081",
+      "deezerId": 3851847081,
+      "title": "Мальчик мой",
+      "artist": "Светлана Владимирская",
+      "artistIds": [
+        "9579078"
+      ],
+      "artistNames": [
+        "Светлана Владимирская"
+      ],
+      "answerKey": "9579078|мальчик мой",
+      "workKey": "9579078|мальчик мой",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/1e828d904d02d589cc86fcb4b3dfe7d5/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/3851847081",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 11,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "светлана владимирская|мальчик мой"
+      ]
+    },
+    {
+      "id": "dz-952646392",
+      "deezerId": 952646392,
+      "title": "Больно мне, больно",
+      "artist": "Фристайл, Сергей Кузнецов",
+      "artistIds": [
+        "4591821",
+        "4737048"
+      ],
+      "artistNames": [
+        "Фристайл",
+        "Сергей Кузнецов"
+      ],
+      "answerKey": "4591821|больно мне больно",
+      "workKey": "4591821|больно мне больно",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/81ccec21b3b35d999276d92fbaaf3a36/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/952646392",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 12,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "фристайл|больно мне больно"
+      ]
+    },
+    {
+      "id": "dz-709151552",
+      "deezerId": 709151552,
+      "title": "Розовые розы",
+      "artist": "Ансамбль Весёлые ребята",
+      "artistIds": [
+        "69112182"
+      ],
+      "artistNames": [
+        "Ансамбль Весёлые ребята"
+      ],
+      "answerKey": "69112182|розовые розы",
+      "workKey": "69112182|розовые розы",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/4c6a71392f2de9e94875c26448fe6b1c/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/709151552",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 13,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "ансамбль веселые ребята|розовые розы"
+      ]
+    },
+    {
+      "id": "dz-78917053",
+      "deezerId": 78917053,
+      "title": "Я люблю тебя до слёз",
+      "artist": "Александр Серов",
+      "artistIds": [
+        "4520889"
+      ],
+      "artistNames": [
+        "Александр Серов"
+      ],
+      "answerKey": "4520889|я люблю тебя до слез",
+      "workKey": "4520889|я люблю тебя до слез",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/7b9fb47d2daf691844dbab8e3c72d75d/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/78917053",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 14,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "александр серов|я люблю тебя до слез"
+      ]
+    },
+    {
+      "id": "dz-389318021",
+      "deezerId": 389318021,
+      "title": "Айсберг",
+      "artist": "Алла Пугачёва",
+      "artistIds": [
+        "4369158"
+      ],
+      "artistNames": [
+        "Алла Пугачёва"
+      ],
+      "answerKey": "4369158|айсберг",
+      "workKey": "4369158|айсберг",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/9c12cc86c77c2966f572b8d742cd66ab/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/389318021",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 15,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "алла пугачева|айсберг"
+      ]
+    },
+    {
+      "id": "dz-14408104",
+      "deezerId": 14408104,
+      "title": "Never Gonna Give You Up",
+      "artist": "Rick Astley",
+      "artistIds": [
+        "6160"
+      ],
+      "artistNames": [
+        "Rick Astley"
+      ],
+      "answerKey": "6160|never gonna give you up",
+      "workKey": "6160|never gonna give you up",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/a37761cd98b72998ff1d8cbfedbf0863/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/14408104",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 16,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "rick astley|never gonna give you up"
+      ]
+    },
+    {
+      "id": "dz-4945407",
+      "deezerId": 4945407,
+      "title": "I Wanna Dance with Somebody (Who Loves Me)",
+      "artist": "Whitney Houston",
+      "artistIds": [
+        "174"
+      ],
+      "artistNames": [
+        "Whitney Houston"
+      ],
+      "answerKey": "174|i wanna dance with somebody who loves me",
+      "workKey": "174|i wanna dance with somebody who loves me",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/982ca08031f33ab45fb4208e422f7786/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/4945407",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 17,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "whitney houston|i wanna dance with somebody who loves me"
+      ]
+    },
+    {
+      "id": "dz-678336",
+      "deezerId": 678336,
+      "title": "Like a Virgin",
+      "artist": "Madonna",
+      "artistIds": [
+        "290"
+      ],
+      "artistNames": [
+        "Madonna"
+      ],
+      "answerKey": "290|like a virgin",
+      "workKey": "290|like a virgin",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/3836708e2d450cdaa61341112b972228/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/678336",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 18,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "madonna|like a virgin"
+      ]
+    },
+    {
+      "id": "dz-664107",
+      "deezerId": 664107,
+      "title": "Take on Me",
+      "artist": "a-ha",
+      "artistIds": [
+        "3106"
+      ],
+      "artistNames": [
+        "a-ha"
+      ],
+      "answerKey": "3106|take on me",
+      "workKey": "3106|take on me",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e0ce8977ab98d73bcea00fc838ece034/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/664107",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 19,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "a ha|take on me"
+      ]
+    },
+    {
+      "id": "dz-74249005",
+      "deezerId": 74249005,
+      "title": "You're My Heart, You're My Soul",
+      "artist": "Modern Talking",
+      "artistIds": [
+        "3311"
+      ],
+      "artistNames": [
+        "Modern Talking"
+      ],
+      "answerKey": "3311|you re my heart you re my soul",
+      "workKey": "3311|you re my heart you re my soul",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e087110af2549642da54098a5c14b7ab/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/74249005",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 20,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "modern talking|you re my heart you re my soul"
+      ]
+    },
+    {
+      "id": "dz-4603408",
+      "deezerId": 4603408,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "artistIds": [
+        "259"
+      ],
+      "artistNames": [
+        "Michael Jackson"
+      ],
+      "answerKey": "259|billie jean",
+      "workKey": "259|billie jean",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/a0ad67d1beb761f2cb9f8b60e5bcf07a/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/4603408",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 21,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "michael jackson|billie jean"
+      ]
+    },
+    {
+      "id": "dz-723836",
+      "deezerId": 723836,
+      "title": "Holiday",
+      "artist": "Madonna",
+      "artistIds": [
+        "290"
+      ],
+      "artistNames": [
+        "Madonna"
+      ],
+      "answerKey": "290|holiday",
+      "workKey": "290|holiday",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/329c772be6103678d4c53c43d293cd51/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/723836",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 22,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "madonna|holiday"
+      ]
+    },
+    {
+      "id": "dz-72194071",
+      "deezerId": 72194071,
+      "title": "Girls Just Want to Have Fun",
+      "artist": "Cyndi Lauper",
+      "artistIds": [
+        "2025"
+      ],
+      "artistNames": [
+        "Cyndi Lauper"
+      ],
+      "answerKey": "2025|girls just want to have fun",
+      "workKey": "2025|girls just want to have fun",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/48bcf7415317ec8dc1181ee55b4b0aeb/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/72194071",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 23,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "cyndi lauper|girls just want to have fun"
+      ]
+    },
+    {
+      "id": "dz-3785971252",
+      "deezerId": 3785971252,
+      "title": "I Should Be so Lucky",
+      "artist": "Kylie Minogue",
+      "artistIds": [
+        "479"
+      ],
+      "artistNames": [
+        "Kylie Minogue"
+      ],
+      "answerKey": "479|i should be so lucky",
+      "workKey": "479|i should be so lucky",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/76cd0f217dab8d9857f964710d8181f5/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/3785971252",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 24,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "kylie minogue|i should be so lucky"
+      ]
+    },
+    {
+      "id": "dz-561836",
+      "deezerId": 561836,
+      "title": "Sweet Dreams (Are Made of This) (2005 Remaster)",
+      "artist": "Eurythmics, Annie Lennox, Dave Stewart",
+      "artistIds": [
+        "175",
+        "1148",
+        "9916"
+      ],
+      "artistNames": [
+        "Eurythmics",
+        "Annie Lennox",
+        "Dave Stewart"
+      ],
+      "answerKey": "175|sweet dreams are made of this",
+      "workKey": "175|sweet dreams are made of this",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/364f0d4ea4b5452b59e6664b9e5480f0/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/561836",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 25,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "eurythmics|sweet dreams are made of this"
+      ]
+    },
+    {
+      "id": "dz-420143322",
+      "deezerId": 420143322,
+      "title": "Venus",
+      "artist": "Bananarama",
+      "artistIds": [
+        "13658"
+      ],
+      "artistNames": [
+        "Bananarama"
+      ],
+      "answerKey": "13658|venus",
+      "workKey": "13658|venus",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/a23e6918f8ba83471f8a70f512f38263/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/420143322",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 26,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "bananarama|venus"
+      ]
+    },
+    {
+      "id": "dz-3283108",
+      "deezerId": 3283108,
+      "title": "(I'll Never Be) Maria Magdalena",
+      "artist": "Sandra",
+      "artistIds": [
+        "3550"
+      ],
+      "artistNames": [
+        "Sandra"
+      ],
+      "answerKey": "3550|i ll never be maria magdalena",
+      "workKey": "3550|i ll never be maria magdalena",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/79238f7c460428199eb204587f6759a2/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/3283108",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 27,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "sandra|i ll never be maria magdalena"
+      ]
+    },
+    {
+      "id": "dz-4288159",
+      "deezerId": 4288159,
+      "title": "Self Control",
+      "artist": "Laura Branigan",
+      "artistIds": [
+        "611"
+      ],
+      "artistNames": [
+        "Laura Branigan"
+      ],
+      "answerKey": "611|self control",
+      "workKey": "611|self control",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e8d7d2bb9f156110a5be3734c246c99a/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/4288159",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 28,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "laura branigan|self control"
+      ]
+    },
+    {
+      "id": "dz-3717822162",
+      "deezerId": 3717822162,
+      "title": "You're A Woman",
+      "artist": "Bad Boys Blue",
+      "artistIds": [
+        "15985"
+      ],
+      "artistNames": [
+        "Bad Boys Blue"
+      ],
+      "answerKey": "15985|you re a woman",
+      "workKey": "15985|you re a woman",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/07f44292c65192b7425712d8624106c8/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/3717822162",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 29,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "bad boys blue|you re a woman"
+      ]
+    },
+    {
+      "id": "dz-364962",
+      "deezerId": 364962,
+      "title": "Rasputin",
+      "artist": "Boney M.",
+      "artistIds": [
+        "308"
+      ],
+      "artistNames": [
+        "Boney M."
+      ],
+      "answerKey": "308|rasputin",
+      "workKey": "308|rasputin",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/1c8adc5ca978db9e7a07e61de2becd3f/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/364962",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 30,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "boney m|rasputin"
+      ]
+    },
+    {
+      "id": "dz-114023124",
+      "deezerId": 114023124,
+      "title": "Последнее письмо (Гудбай Америка)",
+      "artist": "Наутилус Помпилиус",
+      "artistIds": [
+        "4179069"
+      ],
+      "artistNames": [
+        "Наутилус Помпилиус"
+      ],
+      "answerKey": "4179069|последнее письмо гудбай америка",
+      "workKey": "4179069|последнее письмо гудбай америка",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/6ca68403228498b3c7a51350b9bda97d/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/114023124",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 32,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "наутилус помпилиус|последнее письмо гудбай америка"
+      ]
+    },
+    {
+      "id": "dz-68513610",
+      "deezerId": 68513610,
+      "title": "Just Can't Get Enough",
+      "artist": "Depeche Mode",
+      "artistIds": [
+        "545"
+      ],
+      "artistNames": [
+        "Depeche Mode"
+      ],
+      "answerKey": "545|just can t get enough",
+      "workKey": "545|just can t get enough",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/55972109f7c4049deb78402a94ee3b7b/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/68513610",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 33,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "depeche mode|just can t get enough"
+      ]
+    },
+    {
+      "id": "dz-68608468",
+      "deezerId": 68608468,
+      "title": "30 Let",
+      "artist": "Sektor Gaza",
+      "artistIds": [
+        "3083691"
+      ],
+      "artistNames": [
+        "Sektor Gaza"
+      ],
+      "answerKey": "3083691|30 let",
+      "workKey": "3083691|30 let",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/cf7451f294b61f1e8d017c3820af4d4c/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/68608468",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 34,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "sektor gaza|30 let"
+      ]
+    },
+    {
+      "id": "dz-2738179801",
+      "deezerId": 2738179801,
+      "title": "Что такое осень",
+      "artist": "ДДТ",
+      "artistIds": [
+        "4487263"
+      ],
+      "artistNames": [
+        "ДДТ"
+      ],
+      "answerKey": "4487263|что такое осень",
+      "workKey": "4487263|что такое осень",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/c7545629cc5fefce220ff059e288506a/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/2738179801",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 37,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "ддт|что такое осень"
+      ]
+    },
+    {
+      "id": "dz-1706878847",
+      "deezerId": 1706878847,
+      "title": "Трасса Е-95",
+      "artist": "Алиса",
+      "artistIds": [
+        "4329395"
+      ],
+      "artistNames": [
+        "Алиса"
+      ],
+      "answerKey": "4329395|трасса е 95",
+      "workKey": "4329395|трасса е 95",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/1322be622398204b5f383dab272024c2/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/1706878847",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 38,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "алиса|трасса е 95"
+      ]
+    },
+    {
+      "id": "dz-68608638",
+      "deezerId": 68608638,
+      "title": "Mestnye",
+      "artist": "Sektor Gaza",
+      "artistIds": [
+        "3083691"
+      ],
+      "artistNames": [
+        "Sektor Gaza"
+      ],
+      "answerKey": "3083691|mestnye",
+      "workKey": "3083691|mestnye",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/3f293eadbef2761010b4099bef458d6b/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/68608638",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 40,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "sektor gaza|mestnye"
+      ]
+    },
+    {
+      "id": "dz-68515055",
+      "deezerId": 68515055,
+      "title": "Enjoy the Silence",
+      "artist": "Depeche Mode",
+      "artistIds": [
+        "545"
+      ],
+      "artistNames": [
+        "Depeche Mode"
+      ],
+      "answerKey": "545|enjoy the silence",
+      "workKey": "545|enjoy the silence",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e73716d037ee24f1331a8c0332526590/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/68515055",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 41,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "depeche mode|enjoy the silence"
+      ]
+    },
+    {
+      "id": "dz-462775272",
+      "deezerId": 462775272,
+      "title": "West End Girls (2018 Remaster)",
+      "artist": "Pet Shop Boys",
+      "artistIds": [
+        "986"
+      ],
+      "artistNames": [
+        "Pet Shop Boys"
+      ],
+      "answerKey": "986|west end girls",
+      "workKey": "986|west end girls",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/2fe9c9aa95c17d4f8f773fc16f9e012d/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/462775272",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 42,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "pet shop boys|west end girls"
+      ]
+    },
+    {
+      "id": "dz-2234314",
+      "deezerId": 2234314,
+      "title": "Everybody Wants To Rule The World",
+      "artist": "Tears for Fears",
+      "artistIds": [
+        "1192"
+      ],
+      "artistNames": [
+        "Tears for Fears"
+      ],
+      "answerKey": "1192|everybody wants to rule the world",
+      "workKey": "1192|everybody wants to rule the world",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/586d7267038476352b759c0a36415d67/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/2234314",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 43,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "tears for fears|everybody wants to rule the world"
+      ]
+    },
+    {
+      "id": "dz-619310",
+      "deezerId": 619310,
+      "title": "The Final Countdown",
+      "artist": "Europe",
+      "artistIds": [
+        "1903"
+      ],
+      "artistNames": [
+        "Europe"
+      ],
+      "answerKey": "1903|the final countdown",
+      "workKey": "1903|the final countdown",
+      "cover": "https://cdn-images.dzcdn.net/images/cover/da44873bbb18e25f946863209fcbbbe0/250x250-000000-80-0-0.jpg",
+      "link": "https://www.deezer.com/track/619310",
+      "genres": [
+        "cassette-hits"
+      ],
+      "currentGenres": [],
+      "sources": [
+        {
+          "id": "cassette-hits",
+          "position": 44,
+          "genres": [
+            "cassette-hits"
+          ]
+        }
+      ],
+      "lookupKeys": [
+        "europe|the final countdown"
       ]
     }
   ],

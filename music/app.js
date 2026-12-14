@@ -1,8 +1,8 @@
-import { coverDesign, coverDesigns } from './record-store-model.js?v=music-sleeves-20261201';
+import { coverDesign, coverDesigns } from './record-store-model.js?v=cassette-hits-20261214';
 import { t, lang } from '../shared/i18n.js?v=ui-20261029';
 import { $, esc, LS, toast, enter, confetti } from '../shared/kit.js';
 import { LENGTHS, POINTS, ARTIST_BONUS, createGame, guess, guessArtist, skip, openStep, surrender, nextRound, replaceBroken, restoreGame } from './game.js?v=music-covers-20261130';
-import { PACKS, localizedPackTitle, combineSuggestions, combineArtistSuggestions, artistIdentity, artistOptions, searchArtistOptions, sameArtist } from './catalog.js?v=music-covers-20261130';
+import { PACKS, localizedPackTitle, combineSuggestions, combineArtistSuggestions, artistIdentity, artistOptions, searchArtistOptions, sameArtist } from './catalog.js?v=cassette-hits-20261214';
 import { buildMix, relatedInLibrary } from './mix.js?v=music-covers-20261130';
 import { createDeezerClient } from './service.js?v=music-covers-20261130';
 import { AudioPlayer } from './audio.js?v=music-fixes-20261030';

@@ -16,6 +16,7 @@ export const PACKS = [
   { id: 'hookah', title: t('Кальянный рэп', "Hookah rap"), icon: '💨', description: 'HammAli & Navai, JONY, Jah Khalib, Xcho, Rauf & Faik' },
   { id: 'street-36', title: t('Улица 36', 'Street 36'), icon: '🌃', description: t('Скриптонит, Асха Принц, Truwer, 104, Gruppa Skryptonite и ATL', 'Scriptonite, A$XV Prince, Truwer, 104, Gruppa Skryptonite and ATL') },
   { id: 'repeat-hits', title: t('На репите', 'On Repeat'), icon: '🎧', description: 'Barns Courtney, Imagine Dragons, The Weeknd…', art: 'modern-pop' },
+  { id: 'cassette-hits', title: t('Кассетные хиты', 'Cassette Hits'), icon: '📼', description: t('Мираж, Кино, Modern Talking, Madonna и Depeche Mode', 'Mirazh, Kino, Modern Talking, Madonna and Depeche Mode') },
 ].map(pack => ({ ...pack, curated: true }));
 
 // Saved games and lobby hosts may have used the other language.

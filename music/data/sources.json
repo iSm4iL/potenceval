@@ -30118,6 +30118,468 @@
           "url": "https://www.deezer.com/track/3210598501"
         }
       ]
+    },
+    {
+      "id": "cassette-hits",
+      "kind": "verified-tracks",
+      "title": "Полсекунды — Кассетные хиты",
+      "url": "https://github.com/iSm4iL/potenceval/blob/main/music/data/sources.json",
+      "genres": [
+        "cassette-hits"
+      ],
+      "current": false,
+      "tracks": [
+        {
+          "title": "Музыка нас связала",
+          "artists": [
+            "Мираж"
+          ],
+          "artistIds": [
+            4520870
+          ],
+          "url": "https://www.deezer.com/track/4110016851"
+        },
+        {
+          "title": "Белые розы",
+          "artists": [
+            "Ласковый май"
+          ],
+          "artistIds": [
+            4888363
+          ],
+          "url": "https://www.deezer.com/track/2248797167"
+        },
+        {
+          "title": "Миллион алых роз",
+          "artists": [
+            "Алла Пугачёва"
+          ],
+          "artistIds": [
+            4369158
+          ],
+          "url": "https://www.deezer.com/track/129869044"
+        },
+        {
+          "title": "Седая ночь",
+          "artists": [
+            "Ласковый май"
+          ],
+          "artistIds": [
+            4888363
+          ],
+          "url": "https://www.deezer.com/track/2602359612"
+        },
+        {
+          "title": "Наступает ночь",
+          "artists": [
+            "Мираж"
+          ],
+          "artistIds": [
+            4520870
+          ],
+          "url": "https://www.deezer.com/track/4110016861"
+        },
+        {
+          "title": "American Boy",
+          "artists": [
+            "Комбинация"
+          ],
+          "artistIds": [
+            9578614
+          ],
+          "url": "https://www.deezer.com/track/116117522"
+        },
+        {
+          "title": "Нажми на кнопку",
+          "artists": [
+            "Технология"
+          ],
+          "artistIds": [
+            9549990
+          ],
+          "url": "https://www.deezer.com/track/3397865041"
+        },
+        {
+          "title": "Лондон, гуд бай",
+          "artists": [
+            "КАР-МЭН"
+          ],
+          "artistIds": [
+            4179065
+          ],
+          "url": "https://www.deezer.com/track/76106853"
+        },
+        {
+          "title": "Фаина",
+          "artists": [
+            "НА-НА"
+          ],
+          "artistIds": [
+            4304910
+          ],
+          "url": "https://www.deezer.com/track/4198168532"
+        },
+        {
+          "title": "Посмотри в глаза",
+          "artists": [
+            "Наталья Ветлицкая"
+          ],
+          "artistIds": [
+            5312820
+          ],
+          "url": "https://www.deezer.com/track/879227512"
+        },
+        {
+          "title": "Мальчик мой",
+          "artists": [
+            "Светлана Владимирская"
+          ],
+          "artistIds": [
+            9579078
+          ],
+          "url": "https://www.deezer.com/track/3851847081"
+        },
+        {
+          "title": "Больно мне, больно",
+          "artists": [
+            "Фристайл"
+          ],
+          "artistIds": [
+            4591821
+          ],
+          "url": "https://www.deezer.com/track/952646392"
+        },
+        {
+          "title": "Розовые розы",
+          "artists": [
+            "Ансамбль Весёлые ребята"
+          ],
+          "artistIds": [
+            69112182
+          ],
+          "url": "https://www.deezer.com/track/709151552"
+        },
+        {
+          "title": "Я люблю тебя до слёз",
+          "artists": [
+            "Александр Серов"
+          ],
+          "artistIds": [
+            4520889
+          ],
+          "url": "https://www.deezer.com/track/78917053"
+        },
+        {
+          "title": "Айсберг",
+          "artists": [
+            "Алла Пугачёва"
+          ],
+          "artistIds": [
+            4369158
+          ],
+          "url": "https://www.deezer.com/track/389318021"
+        },
+        {
+          "title": "Never Gonna Give You Up",
+          "artists": [
+            "Rick Astley"
+          ],
+          "artistIds": [
+            6160
+          ],
+          "url": "https://www.deezer.com/track/14408104"
+        },
+        {
+          "title": "I Wanna Dance with Somebody (Who Loves Me)",
+          "artists": [
+            "Whitney Houston"
+          ],
+          "artistIds": [
+            174
+          ],
+          "url": "https://www.deezer.com/track/4945407"
+        },
+        {
+          "title": "Like a Virgin",
+          "artists": [
+            "Madonna"
+          ],
+          "artistIds": [
+            290
+          ],
+          "url": "https://www.deezer.com/track/678336"
+        },
+        {
+          "title": "Take on Me",
+          "artists": [
+            "a-ha"
+          ],
+          "artistIds": [
+            3106
+          ],
+          "url": "https://www.deezer.com/track/664107"
+        },
+        {
+          "title": "You're My Heart, You're My Soul",
+          "artists": [
+            "Modern Talking"
+          ],
+          "artistIds": [
+            3311
+          ],
+          "url": "https://www.deezer.com/track/74249005"
+        },
+        {
+          "title": "Billie Jean",
+          "artists": [
+            "Michael Jackson"
+          ],
+          "artistIds": [
+            259
+          ],
+          "url": "https://www.deezer.com/track/4603408"
+        },
+        {
+          "title": "Holiday",
+          "artists": [
+            "Madonna"
+          ],
+          "artistIds": [
+            290
+          ],
+          "url": "https://www.deezer.com/track/723836"
+        },
+        {
+          "title": "Girls Just Want to Have Fun",
+          "artists": [
+            "Cyndi Lauper"
+          ],
+          "artistIds": [
+            2025
+          ],
+          "url": "https://www.deezer.com/track/72194071"
+        },
+        {
+          "title": "I Should Be so Lucky",
+          "artists": [
+            "Kylie Minogue"
+          ],
+          "artistIds": [
+            479
+          ],
+          "url": "https://www.deezer.com/track/3785971252"
+        },
+        {
+          "title": "Sweet Dreams (Are Made of This) (2005 Remaster)",
+          "artists": [
+            "Eurythmics"
+          ],
+          "artistIds": [
+            175
+          ],
+          "url": "https://www.deezer.com/track/561836"
+        },
+        {
+          "title": "Venus",
+          "artists": [
+            "Bananarama"
+          ],
+          "artistIds": [
+            13658
+          ],
+          "url": "https://www.deezer.com/track/420143322"
+        },
+        {
+          "title": "(I'll Never Be) Maria Magdalena",
+          "artists": [
+            "Sandra"
+          ],
+          "artistIds": [
+            3550
+          ],
+          "url": "https://www.deezer.com/track/3283108"
+        },
+        {
+          "title": "Self Control",
+          "artists": [
+            "Laura Branigan"
+          ],
+          "artistIds": [
+            611
+          ],
+          "url": "https://www.deezer.com/track/4288159"
+        },
+        {
+          "title": "You're A Woman",
+          "artists": [
+            "Bad Boys Blue"
+          ],
+          "artistIds": [
+            15985
+          ],
+          "url": "https://www.deezer.com/track/3717822162"
+        },
+        {
+          "title": "Rasputin",
+          "artists": [
+            "Boney M."
+          ],
+          "artistIds": [
+            308
+          ],
+          "url": "https://www.deezer.com/track/364962"
+        },
+        {
+          "title": "Группа крови",
+          "artists": [
+            "Кино"
+          ],
+          "artistIds": [
+            4505880
+          ],
+          "url": "https://www.deezer.com/track/448260732"
+        },
+        {
+          "title": "Последнее письмо (Гудбай Америка)",
+          "artists": [
+            "Наутилус Помпилиус"
+          ],
+          "artistIds": [
+            4179069
+          ],
+          "url": "https://www.deezer.com/track/114023124"
+        },
+        {
+          "title": "Just Can't Get Enough",
+          "artists": [
+            "Depeche Mode"
+          ],
+          "artistIds": [
+            545
+          ],
+          "url": "https://www.deezer.com/track/68513610"
+        },
+        {
+          "title": "30 Let",
+          "artists": [
+            "Sektor Gaza"
+          ],
+          "artistIds": [
+            3083691
+          ],
+          "url": "https://www.deezer.com/track/68608468"
+        },
+        {
+          "title": "Пачка сигарет",
+          "artists": [
+            "Кино"
+          ],
+          "artistIds": [
+            4505880
+          ],
+          "url": "https://www.deezer.com/track/491201782"
+        },
+        {
+          "title": "Я хочу быть с тобой",
+          "artists": [
+            "Наутилус Помпилиус"
+          ],
+          "artistIds": [
+            4179069
+          ],
+          "url": "https://www.deezer.com/track/102529050"
+        },
+        {
+          "title": "Что такое осень",
+          "artists": [
+            "ДДТ"
+          ],
+          "artistIds": [
+            4487263
+          ],
+          "url": "https://www.deezer.com/track/2738179801"
+        },
+        {
+          "title": "Трасса Е-95",
+          "artists": [
+            "Алиса"
+          ],
+          "artistIds": [
+            4329395
+          ],
+          "url": "https://www.deezer.com/track/1706878847"
+        },
+        {
+          "title": "Как на войне",
+          "artists": [
+            "Агата Кристи"
+          ],
+          "artistIds": [
+            14966
+          ],
+          "url": "https://www.deezer.com/track/122162702"
+        },
+        {
+          "title": "Mestnye",
+          "artists": [
+            "Sektor Gaza"
+          ],
+          "artistIds": [
+            3083691
+          ],
+          "url": "https://www.deezer.com/track/68608638"
+        },
+        {
+          "title": "Enjoy the Silence",
+          "artists": [
+            "Depeche Mode"
+          ],
+          "artistIds": [
+            545
+          ],
+          "url": "https://www.deezer.com/track/68515055"
+        },
+        {
+          "title": "West End Girls (2018 Remaster)",
+          "artists": [
+            "Pet Shop Boys"
+          ],
+          "artistIds": [
+            986
+          ],
+          "url": "https://www.deezer.com/track/462775272"
+        },
+        {
+          "title": "Everybody Wants To Rule The World",
+          "artists": [
+            "Tears for Fears"
+          ],
+          "artistIds": [
+            1192
+          ],
+          "url": "https://www.deezer.com/track/2234314"
+        },
+        {
+          "title": "The Final Countdown",
+          "artists": [
+            "Europe"
+          ],
+          "artistIds": [
+            1903
+          ],
+          "url": "https://www.deezer.com/track/619310"
+        },
+        {
+          "title": "Livin' On A Prayer",
+          "artists": [
+            "Bon Jovi"
+          ],
+          "artistIds": [
+            637
+          ],
+          "url": "https://www.deezer.com/track/538660022"
+        }
+      ]
     }
   ],
   "collectionExcludeArtists": {
