@@ -4,7 +4,7 @@ export const PACKS = [
   { id: 'new-wave', title: t('Новая школа', "New school"), icon: '🔥', description: t('CUPSIZE, madk1d, VILLIAN, ONDA ANDAR, 9mice и тёмный принц', "CUPSIZE, madk1d, VILLIAN, ONDA ANDAR, 9mice and tyomnyy prints") },
   { id: 'ru-rap', title: t('Русский рэп', "Russian rap"), icon: '🎤', description: t('Знаковые треки разных поколений', "Iconic tracks across generations") },
   { id: 'nostalgia', title: t('Ностальгия 2010-х', "2010s nostalgia"), icon: '📼', description: t('Культовые хиты, под которые взрослели', "The hits we grew up with") },
-  { id: 'kpop', title: 'K-pop', icon: '💜', description: t('BTS, BLACKPINK, TWICE, Stray Kids и другие', "BTS, BLACKPINK, TWICE, Stray Kids and more") },
+  { id: 'cassette-hits', title: t('Кассетные хиты', 'Cassette Hits'), icon: '📼', description: t('Мираж, Кино, Modern Talking, Madonna и Depeche Mode', 'Mirazh, Kino, Modern Talking, Madonna and Depeche Mode') },
   { id: 'modern-pop', title: t('Мировой поп', "Global pop"), icon: '🌍', description: 'The Weeknd, Imagine Dragons, Barns Courtney…' },
   { id: 'mom-pop', title: t('Для мамы', "For mom"), icon: '💐', description: t('LOBODA, Ани Лорак, Emin, Пресняков, Орбакайте, Zivert', "LOBODA, Ani Lorak, Emin, Presnyakov, Orbakaite, Zivert") },
   { id: 'dad-rock', title: t('Батин рок', "Dad’s rock"), icon: '🎸', description: 'Led Zeppelin, Pink Floyd, Deep Purple, The Beatles' },
@@ -16,7 +16,6 @@ export const PACKS = [
   { id: 'hookah', title: t('Кальянный рэп', "Hookah rap"), icon: '💨', description: 'HammAli & Navai, JONY, Jah Khalib, Xcho, Rauf & Faik' },
   { id: 'street-36', title: t('Улица 36', 'Street 36'), icon: '🌃', description: t('Скриптонит, Асха Принц, Truwer, 104, Gruppa Skryptonite и ATL', 'Scriptonite, A$XV Prince, Truwer, 104, Gruppa Skryptonite and ATL') },
   { id: 'repeat-hits', title: t('На репите', 'On Repeat'), icon: '🎧', description: 'Barns Courtney, Imagine Dragons, The Weeknd…', art: 'modern-pop' },
-  { id: 'cassette-hits', title: t('Кассетные хиты', 'Cassette Hits'), icon: '📼', description: t('Мираж, Кино, Modern Talking, Madonna и Depeche Mode', 'Mirazh, Kino, Modern Talking, Madonna and Depeche Mode') },
 ].map(pack => ({ ...pack, curated: true }));
 
 // Saved games and lobby hosts may have used the other language.

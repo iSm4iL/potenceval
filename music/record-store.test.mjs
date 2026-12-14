@@ -7,12 +7,14 @@ import { shelfPage, selectionPage, recordArt } from './record-store-model.js';
 test('shelf arrows expose every collection without wrapping past either end', () => {
   const first = shelfPage(PACKS, -1);
   assert.deepEqual(first.items.map(p => p.id), PACKS.slice(0, 8).map(p => p.id));
+  assert.equal(first.items[3].id, 'cassette-hits');
+  assert.ok(!PACKS.some(pack => pack.id === 'kpop'));
   assert.equal(first.previous, false);
   assert.equal(first.next, true);
   const last = shelfPage(PACKS, 99);
   assert.equal(last.page, 1);
   assert.equal(last.pages, 2);
-  assert.deepEqual(last.items.map(p => p.id), ['us-hiphop', 'soundcloud', 'dead-inside', 'drill', 'hookah', 'street-36', 'repeat-hits', 'cassette-hits']);
+  assert.deepEqual(last.items.map(p => p.id), ['us-hiphop', 'soundcloud', 'dead-inside', 'drill', 'hookah', 'street-36', 'repeat-hits']);
   assert.equal(last.previous, true);
   assert.equal(last.next, false);
 });

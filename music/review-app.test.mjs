@@ -35,8 +35,8 @@ function openReview(html, storage = new Map()) {
 
 test('standalone editor boots with every collection and the requested initial choices', () => {
   const app = openReview(original);
-  assert.equal(app.data.collections.length, 16);
-  assert.equal((app.node('collections').innerHTML.match(/data-collection=/g) || []).length, 16);
+  assert.equal(app.data.collections.length, 15);
+  assert.equal((app.node('collections').innerHTML.match(/data-collection=/g) || []).length, 15);
   assert.equal(app.data.collections.find(c => c.id === 'cassette-hits').tracks.length, 45);
   const state = JSON.parse([...app.storage.values()][0]);
   assert.equal(state.artists['new-wave']['moneyken'].status, 'remove');

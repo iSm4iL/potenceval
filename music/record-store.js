@@ -1,6 +1,6 @@
 import { t } from '../shared/i18n.js?v=ui-20261029';
 import { esc } from '../shared/kit.js';
-import { coverDesign, recordArt, shelfPage, selectionPage } from './record-store-model.js?v=cassette-hits-20261214';
+import { coverDesign, recordArt, shelfPage, selectionPage } from './record-store-model.js?v=cassette-shelf-20261214';
 
 const stage = document.querySelector('#stage');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -213,5 +213,5 @@ function rotate(now) {
 requestAnimationFrame(rotate);
 
 new MutationObserver(decorate).observe(stage, { childList: true });
-await import('./app.js?v=cassette-hits-20261214');
+await import('./app.js?v=cassette-shelf-20261214');
 decorate();
