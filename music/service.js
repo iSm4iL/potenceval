@@ -158,6 +158,12 @@ export function createDeezerClient({ request = deezerRequest } = {}) {
       return result;
     },
 
+    async playlistCandidates({artist,title}, {signal} = {}) {
+      const safe = value => String(value).replace(/["\\]/g, ' ').trim();
+      const q = `artist:"${safe(artist)}" track:"${safe(title)}"`;
+      return normalizeTracks(rows(await get('search', {q, limit: 10}, signal)), 10);
+    },
+
     async searchTracks(query, { signal } = {}) {
       const response = await get('search', { q: query, limit: 12 }, signal);
       const raw = rows(response);

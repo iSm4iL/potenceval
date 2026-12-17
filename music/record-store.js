@@ -56,7 +56,7 @@ function decorateHome(home) {
     card.setAttribute('aria-label', cardTitle);
     card.title = description;
     const pack = card.dataset.pack;
-    const artwork = pack === 'custom-mix'
+    const artwork = ['custom-mix','linked-playlist'].includes(pack)
       ? `<span class="sleeve-graphic cover-${coverDesign(card.dataset.cover)}" aria-hidden="true"></span>`
       : `<span class="sleeve-graphic"><img src="${recordArt(pack)}" alt="" draggable="false"></span>`;
     card.innerHTML = `<span class="sleeve-disc" aria-hidden="true"></span><span class="sleeve-cover">${artwork}<span class="sleeve-lettering">${esc(cardTitle)}</span></span><span class="sleeve-chosen" aria-hidden="true">${t("Выбрано ✓", "Selected ✓")}</span>`;
@@ -96,7 +96,8 @@ function decorateHome(home) {
   shop.querySelector('.store-start').append(controls.start, controls.friends);
   shop.querySelector('.store-status').append(controls.status);
   controls.artist.textContent = t('Собрать набор', 'Build a mix');
-  shop.querySelector('.store-mix').append(controls.artist);
+  const linkPicker = home.querySelector('#playlistPicker');
+  shop.querySelector('.store-mix').append(controls.artist, ...(linkPicker ? [linkPicker] : []));
   shop.querySelector('.store-tools').append(controls.lineup, controls.refresh);
   if (controls.resume) shop.querySelector('.store-resume').append(controls.resume);
   controls.start.textContent = controls.start.disabled ? controls.status.classList.contains('failed') ? t('Выбери другую подборку', "Choose another collection") : t('Собираем треки…', "Loading tracks…") : t('Играть', "Play");
@@ -213,5 +214,5 @@ function rotate(now) {
 requestAnimationFrame(rotate);
 
 new MutationObserver(decorate).observe(stage, { childList: true });
-await import('./app.js?v=cassette-shelf-20261214');
+await import('./app.js?v=playlist-export-20261217');
 decorate();

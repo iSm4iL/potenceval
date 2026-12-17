@@ -1,10 +1,12 @@
 import { coverDesign, coverDesigns } from './record-store-model.js?v=cassette-shelf-20261214';
+import { collectPlaylist } from './playlist-import.js?v=playlist-link-20261217';
+import { parsePlaylistExport } from './playlist-export.js?v=playlist-export-20261217';
 import { t, lang } from '../shared/i18n.js?v=ui-20261029';
 import { $, esc, LS, toast, enter, confetti } from '../shared/kit.js';
 import { LENGTHS, POINTS, ARTIST_BONUS, createGame, guess, guessArtist, skip, openStep, surrender, nextRound, replaceBroken, restoreGame } from './game.js?v=music-covers-20261130';
 import { PACKS, localizedPackTitle, combineSuggestions, combineArtistSuggestions, artistIdentity, artistOptions, searchArtistOptions, sameArtist } from './catalog.js?v=cassette-shelf-20261214';
 import { buildMix, relatedInLibrary } from './mix.js?v=music-covers-20261130';
-import { createDeezerClient } from './service.js?v=music-covers-20261130';
+import { createDeezerClient } from './service.js?v=playlist-link-20261217';
 import { AudioPlayer } from './audio.js?v=music-fixes-20261030';
 import { resultPresentation } from './feedback.js?v=locale-20261029';
 import { createCatalogClient } from './collection.js?v=music-mix-20261112-2';
@@ -26,6 +28,7 @@ const validMixArtist = a => Number.isSafeInteger(a?.id) && a.id > 0 && typeof a.
 const artistKey = artist => artistIdentity(String(artist.id));
 const makeMixPack = artists => ({ id: 'custom-mix', title: t('Мой набор', 'My mix'), icon: '♫', description: artists.map(a => a.name).join(', '), artists, cover: mixCover });
 const storedMix = Array.isArray(savedArtists) ? savedArtists.filter(validMixArtist).slice(0, 50) : [];
+let linkedPack, playlistController, linkedCandidate;
 let customPack = storedMix.length ? makeMixPack(storedMix) : null;
 const settings = { mode: stored.mode === 'current' ? 'current' : 'hits', answerMode: stored.answerMode === 'artist' ? 'artist' : 'track', pack: PACKS.some(p => p.id === stored.pack) || customPack?.id === stored.pack ? stored.pack : PACKS[0].id, rounds: [5, 10, 20].includes(stored.rounds) ? stored.rounds : 10, volume: Number.isFinite(stored.volume) && stored.volume >= 0 && stored.volume <= 1 ? stored.volume : 0.7 };
 player.setVolume(settings.volume);
@@ -48,7 +51,7 @@ const trackPlural = new Intl.PluralRules(lang);
 const trackCount = n => `${number(n)} ${{ one: t('трек', "track"), few: t('трека', "tracks"), many: t('треков', "tracks"), other: t('треков', "tracks") }[trackPlural.select(n)]}`;
 const length = n => String(n).replace('.', t(',', '.'));
 const trackById = id => state?.tracks.find(t => t.id === id) || pool.find(t => t.id === id);
-const currentPack = () => PACKS.find(p => p.id === settings.pack) || customPack || PACKS[0];
+const currentPack = () => PACKS.find(p => p.id === settings.pack) || (settings.pack === linkedPack?.id ? linkedPack : null) || customPack || PACKS[0];
 const artistMode = () => state?.answerMode === 'artist';
 const gamePackTitle = game => localizedPackTitle(game.packId, game.packTitle, game.catalogMode);
 const emptyPackMessage = pack => settings.mode === 'current' && pack.curated ? t('Сейчас в свежем топ-100 нет подходящих песен этого жанра. Выбери «Знакомые хиты» или другой жанр.', "There are no songs for this genre in the current top 100. Choose “Familiar hits” or another genre.") : t('В этой подборке сейчас нет доступных песен. Выбери другую.', "There are no available songs in this collection. Choose another one.");
@@ -65,6 +68,10 @@ async function selectPack(pack, refresh = false) {
   const controller = packController = new AbortController(), version = ++packVersion;
   settings.pack = pack.id; persistSettings(); packError = ''; pool = []; packInfo = null;
   const cacheKey = `${pack.id}:${settings.mode}`;
+  if (pack.id === 'linked-playlist') {
+    pool = pack.tracks; packInfo = { tracks:pool }; packLoading = false;
+    setAvailableRounds(); renderSetup(); return;
+  }
   const saved = cache.get(cacheKey);
   if (!refresh && saved && Date.now() - saved.loadedAt < 300000) { pool = saved.tracks; packInfo = saved; genreCounts = saved.counts || genreCounts; packError = pool.length ? '' : emptyPackMessage(pack); setAvailableRounds(); packLoading = false; renderSetup(); return; }
   packLoading = true; renderSetup();
@@ -93,7 +100,7 @@ async function loadMix(pack, { signal, refresh }) {
 function renderSetup() {
   if (state || multiplayer.active) return;
   $('#exitBtn').hidden = true;
-  const pack = currentPack(), packs = [...PACKS, ...(customPack ? [customPack] : [])];
+  const pack = currentPack(), packs = [...PACKS, ...(customPack ? [customPack] : []), ...(linkedPack ? [linkedPack] : [])];
   const cards = items => items.map((p, index) => `<button class="pack-card ${settings.pack === p.id ? 'selected' : ''}" data-pack="${esc(p.id)}" data-cover="${esc(p.cover || '')}" aria-pressed="${settings.pack === p.id}" style="--sleeve:${index + 1}"><span class="pack-art" aria-hidden="true"><span class="pack-disc"><span class="pack-disc-label"></span></span><span class="pack-sleeve"><span class="pack-art-icon">${p.icon || '♫'}</span><span class="pack-art-title">${esc(p.title)}</span><span class="pack-art-mark">${t("полсекунды", "half a second")}</span></span></span><span class="pack-meta"><b>${esc(p.title)}</b><small>${esc(p.description || t('Популярные треки исполнителя', "Popular tracks by this artist"))}</small></span>${p.curated && !packLoading && packInfo ? `<span class="pack-count">${trackCount(genreCounts[p.id] || 0)}</span>` : ''}<span class="pack-selected" aria-hidden="true">✓</span></button>`).join('');
   const choices = [...new Set([...availableRounds.filter(n => n < 5), 5, 10, 20])];
   stage.dispatchEvent(new Event('music:before-setup'));
@@ -102,7 +109,7 @@ function renderSetup() {
     <div class="crate-heading"><div><h2>${t("Выбери свою пластинку", "Pick your record")}</h2><p>${t("Какую музыку сегодня угадываем?", "What are we listening to today?")}</p></div><div class="catalog-modes" aria-label="${t("Тип подборки", "Collection type")}"><button data-mode="hits" class="${settings.mode === 'hits' ? 'selected' : ''}" aria-pressed="${settings.mode === 'hits'}">${t("Знакомые хиты", "Familiar hits")}</button><button data-mode="current" class="${settings.mode === 'current' ? 'selected' : ''}" aria-pressed="${settings.mode === 'current'}">${t("Сейчас в чартах", "In the charts")}</button></div></div>
     <div class="pack-list">${cards(packs)}</div>
     <div class="answer-mode-picker"><span>${t("Что угадываем?", "What are we guessing?")}</span><div class="catalog-modes" role="group" aria-label="${t("Режим ответа", "Answer mode")}"><button data-answer-mode="track" class="${settings.answerMode === 'track' ? 'selected' : ''}" aria-pressed="${settings.answerMode === 'track'}">${t("Песню", "Song")}</button><button data-answer-mode="artist" class="${settings.answerMode === 'artist' ? 'selected' : ''}" aria-pressed="${settings.answerMode === 'artist'}">${t("Исполнителя / группу", "Artist / band")}</button></div><small>${settings.answerMode === 'artist' ? t('Достаточно назвать артиста или группу. Название песни знать не нужно.', "Just name the artist or band. No song title needed.") : t('Нужно выбрать песню. Угаданный исполнитель даст подсказку.', "Choose the song. Getting the artist right gives you a hint.")}</small></div>
-    <div class="setup-panel"><div class="setup-choice"><div><span class="choice-label">${t("Твой выбор", "Your pick")}</span><h3>${esc(pack.title)}</h3><p>${pack.curated ? t('Разные исполнители. До двух песен каждого за партию.', "Different artists. Up to two songs each per game.") : t('Песни выбранных исполнителей.', "Songs by your selected artists.")}</p><button class="lineup-button" id="lineupBtn" aria-haspopup="dialog" ${packLoading || !pool.length ? 'disabled' : ''}><span aria-hidden="true">ⓘ</span> ${t("Исполнители", "Artists")}</button><p class="pack-status ${packError ? 'failed' : ''}" id="packStatus" role="status">${packLoading ? t('Собираем треки…', "Loading tracks…") : packError ? esc(packError) : `${trackCount(pool.length)} ${t("в подборке", "in this collection")}`}</p></div><button class="artist-picker" id="artistPicker">＋ ${t("Собрать набор", "Build a mix")}</button></div>
+    <div class="setup-panel"><div class="setup-choice"><div><span class="choice-label">${t("Твой выбор", "Your pick")}</span><h3>${esc(pack.title)}</h3><p>${pack.curated ? t('Разные исполнители. До двух песен каждого за партию.', "Different artists. Up to two songs each per game.") : t('Песни выбранных исполнителей.', "Songs by your selected artists.")}</p><button class="lineup-button" id="lineupBtn" aria-haspopup="dialog" ${packLoading || !pool.length ? 'disabled' : ''}><span aria-hidden="true">ⓘ</span> ${t("Исполнители", "Artists")}</button><p class="pack-status ${packError ? 'failed' : ''}" id="packStatus" role="status">${packLoading ? t('Собираем треки…', "Loading tracks…") : packError ? esc(packError) : `${trackCount(pool.length)} ${t("в подборке", "in this collection")}`}</p></div><button class="artist-picker" id="artistPicker">＋ ${t("Собрать набор", "Build a mix")}</button><button class="artist-picker" id="playlistPicker" aria-haspopup="dialog">${t('Импорт плейлиста', 'Import playlist')}</button></div>
       <div class="setup-actions"><div class="setting-label">${t("Сколько треков сыграем?", "How many tracks?")}<div class="round-options">${choices.map(n => `<button class="round-choice ${settings.rounds === n ? 'selected' : ''}" data-rounds="${n}" aria-pressed="${settings.rounds === n}" ${packLoading || !availableRounds.includes(n) ? 'disabled' : ''}>${n}</button>`).join('')}</div></div><button class="btn primary big" id="startBtn" ${packLoading || packError || !availableRounds.includes(settings.rounds) ? 'disabled' : ''}>${packLoading ? t('Собираем треки…', "Loading tracks…") : t('Начать игру', "Start game")}</button></div>
       <div class="setup-footer"><span>${t("Короткие онлайн-превью Deezer, без подписки.", "Short Deezer previews. No subscription needed.")}</span><button class="library-btn" id="refreshPack">${packError ? t('Попробовать ещё раз', "Try again") : t('Обновить подборку', "Refresh collection")}</button></div>${packInfo?.failures?.length ? `<p class="source-note">${t("Не удалось получить:", "Could not load:")} ${esc(packInfo.failures.join(', '))}. ${t("Остальные исполнители доступны.", "Other artists are available.")}</p>` : ''}</div></section>`;
   stage.querySelectorAll('[data-mode]').forEach(button => button.onclick = () => { settings.mode = button.dataset.mode; genreCounts = {}; selectPack(currentPack()); });
@@ -112,6 +119,9 @@ function renderSetup() {
   const friends = document.createElement('button'); friends.id = 'friendsBtn'; friends.className = 'btn gold big'; friends.textContent = t('♬  Играть с друзьями', "♬  Play with friends"); friends.onclick = () => multiplayer.open();
   $('#startBtn').after(friends);
   $('#startBtn').onclick = startGame; $('#refreshPack').onclick = () => selectPack(currentPack(), true);
+  $('#playlistPicker').onclick = () => {
+    $('#playlistDialog').showModal();
+  };
   $('#artistPicker').onclick = () => openMix();
   $('#lineupBtn').onclick = () => {
     $('#lineupTitle').textContent = `${t("Исполнители", "Artists")}: ${pack.title}`;
@@ -121,6 +131,79 @@ function renderSetup() {
   };
   $('#resumeBtn')?.addEventListener('click', () => { state = savedGame; renderGame(); });
 }
+
+const playlistForm = $('#playlistForm');
+function clearPlaylistDraft() {
+  playlistController?.abort(); playlistController = null; linkedCandidate = null;
+  $('#playlistSubmit').disabled = false; $('#playlistUse').hidden = true; $('#playlistStatus').textContent = '';
+}
+$('#playlistDialog').addEventListener('close', clearPlaylistDraft);
+const playlistText = $('#playlistText'), playlistFile = $('#playlistFile'), playlistName = $('#playlistName');
+let playlistFileVersion = 0, importedFilename = '';
+playlistName.oninput = clearPlaylistDraft;
+playlistText.oninput = () => {
+  playlistFileVersion++; importedFilename = '';
+  playlistFile.value = ''; $('#playlistFileName').textContent = '';
+  clearPlaylistDraft();
+};
+playlistFile.onchange = async () => {
+  const file = playlistFile.files[0], version = ++playlistFileVersion;
+  if (!file) return;
+  clearPlaylistDraft(); $('#playlistSubmit').disabled = true;
+  try {
+    if (file.size > 500000 || !/\.(csv|tsv|txt)$/i.test(file.name)) throw Error('file');
+    const bytes=await file.arrayBuffer();
+    if (version !== playlistFileVersion) return;
+    const prefix=new Uint8Array(bytes,0,Math.min(2,bytes.byteLength));
+    const charset=prefix[0]===255 && prefix[1]===254 ? 'utf-16le' : prefix[0]===254 && prefix[1]===255 ? 'utf-16be' : 'utf-8';
+    playlistText.value=new TextDecoder(charset,{fatal:true}).decode(bytes);
+    importedFilename=file.name; $('#playlistFileName').textContent=file.name;
+  } catch {
+    if (version===playlistFileVersion) {
+      playlistText.value='';importedFilename='';playlistFile.value='';$('#playlistFileName').textContent='';
+      $('#playlistStatus').textContent=t('Не удалось прочитать файл. Нужен CSV или TXT до 500 КБ в UTF‑8 или UTF‑16.','Could not read the file. Choose a UTF‑8 or UTF‑16 CSV or TXT under 500 KB.');
+    }
+  } finally { if(version===playlistFileVersion) $('#playlistSubmit').disabled=false; }
+};
+playlistForm.onsubmit = async event => {
+  event.preventDefault(); clearPlaylistDraft();
+  const status = $('#playlistStatus');
+  let data;
+  try { data = parsePlaylistExport(playlistText.value,{title:playlistName.value.trim(),filename:importedFilename}); }
+  catch (error) {
+    status.textContent=error.message==='headers'?t('В CSV нужны колонки с названием и исполнителем.','CSV needs title and artist columns.'):
+      error.message==='quotes'?t('Проверь кавычки в CSV или выгрузи список заново.','Check the CSV quotes or export the list again.'):
+      t('Добавь CSV / TXT или строки «Исполнитель — название». Ссылки на отдельные треки не подойдут.','Add CSV / TXT or paste lines of Artist — title. Individual track links will not work.');
+    return;
+  }
+  const controller = playlistController = new AbortController();
+  const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(45000)]);
+  $('#playlistSubmit').disabled = true;
+  status.textContent = t('Ищем совпадения с превью…', 'Finding matching previews…');
+  try {
+    signal.throwIfAborted();
+    if (playlistName.value.trim()) data={...data,title:playlistName.value.trim()};
+    status.textContent = t('Ищем совпадения с превью…', 'Finding matching previews…');
+    const library = await catalog.load(null,{signal}).catch(()=>({tracks:[]}));
+    const result = await collectPlaylist(data,{catalog:library.tracks, search:service.playlistCandidates,check:service.track,signal});
+    if (controller.signal.aborted) return;
+    if (!result.tracks.length) {
+      status.textContent = result.errors ? t('Поиск превью не ответил. Попробуй ещё раз.', 'Preview search did not respond. Try again.') : t('Не нашлось точных совпадений с превью.', 'No exact matches with previews.'); return;
+    }
+    linkedCandidate = result;
+    status.textContent = `${t('Готово:', 'Ready:')} ${trackCount(result.tracks.length)} ${t('из', 'of')} ${result.total}.${result.truncated ? t(' Проверены первые 60.', ' Checked the first 60.') : ''}${data.skipped ? t(' Неполных строк: ', ' Incomplete rows: ') + data.skipped + '.' : ''}`;
+    $('#playlistUse').hidden = false;
+  } catch (error) {
+    if (!controller.signal.aborted) status.textContent = t('Не удалось собрать подборку. Попробуй ещё раз.', 'Could not build the collection. Try again.');
+  } finally { if (playlistController === controller) $('#playlistSubmit').disabled = false; }
+};
+$('#playlistUse').onclick = () => {
+  if (!linkedCandidate || state || multiplayer.active) return;
+  const {title,tracks} = linkedCandidate;
+  linkedPack = {id:'linked-playlist', title:title || t('Мой плейлист','My playlist'), description:t('Треки по ссылке','Tracks from a link'), cover:'rings',tracks};
+  settings.mode = 'hits';
+  $('#playlistDialog').close(); selectPack(linkedPack);
+};
 
 function startGame() {
   if (packLoading || packError || !pool.length) return;

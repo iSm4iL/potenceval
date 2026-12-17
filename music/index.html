@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../shared/fonts/montserrat.css">
 <link rel="stylesheet" href="../shared/style.css?v=montserrat-20261109">
 <link rel="stylesheet" href="style.css?v=music-mix-20261112-2">
-<link rel="stylesheet" href="record-store.css?v=music-listening-room">
+<link rel="stylesheet" href="record-store.css?v=playlist-export-20261217">
 <link rel="stylesheet" href="multiplayer.css?v=montserrat-20261109">
 <link rel="stylesheet" href="../shared/club.css?v=montserrat-20261109">
 </head>
@@ -54,6 +54,20 @@
   <div class="artist-results" id="artistResults"></div>
   <button class="btn primary mix-save" id="mixSave" disabled data-en="Use this mix">Выбрать этот набор</button>
 </dialog>
+<dialog class="music-dialog" id="playlistDialog" aria-labelledby="playlistTitle">
+  <form id="playlistForm">
+    <div class="dialog-head"><div><h2 id="playlistTitle" data-en="Import a playlist">Импорт плейлиста</h2><p class="sub" data-en="Paste a track list or add a CSV / TXT export. We’ll find the matching previews.">Вставь список треков или выбери CSV / TXT из экспорта. Игра найдёт подходящие превью.</p></div><button type="button" class="dialog-close" data-close="playlistDialog" aria-label="Закрыть" data-en-aria-label="Close">×</button></div>
+    <div class="playlist-fields">
+      <label class="setting-label" for="playlistName"><span data-en="Collection name (optional)">Название подборки (необязательно)</span><input id="playlistName" class="field" maxlength="64" autocomplete="off"></label>
+      <label class="setting-label" for="playlistText"><span data-en="Artist — title, one track per line">Исполнитель — название, по одному треку на строку</span><textarea id="playlistText" class="field" rows="4" maxlength="250000" placeholder="Кино — Группа крови" data-en-placeholder="Artist — Song"></textarea></label>
+      <div class="playlist-file-row"><input id="playlistFile" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" class="visually-hidden"><label for="playlistFile" class="btn ghost" data-en="Choose CSV / TXT">Выбрать CSV / TXT</label><span id="playlistFileName" class="sub"></span></div>
+    </div>
+    <p class="sub" data-en="Up to 60 tracks per import. You don’t upload any audio.">До 60 треков за раз. Аудиофайлы загружать не нужно.</p>
+    <button class="btn primary" id="playlistSubmit" type="submit" data-en="Find tracks">Найти треки</button>
+    <p id="playlistStatus" class="sub" role="status"></p>
+    <button class="btn primary" id="playlistUse" type="button" data-en="Use this collection" hidden>Выбрать подборку</button>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <dialog class="music-dialog" id="lineupDialog" aria-labelledby="lineupTitle">
   <div class="dialog-head"><h2 id="lineupTitle" data-en="Collection artists">Исполнители подборки</h2><button class="dialog-close" data-close="lineupDialog" aria-label="Закрыть список исполнителей" data-en-aria-label="Close artist list">×</button></div>
@@ -61,6 +75,6 @@
   <ul class="lineup-list" id="lineupList"></ul>
 </dialog>
 <script type="module" src="../shared/menu.js?v=ui-20261029"></script>
-<script type="module" src="record-store.js?v=cassette-shelf-20261214"></script>
+<script type="module" src="record-store.js?v=playlist-export-20261217"></script>
 </body>
 </html>
