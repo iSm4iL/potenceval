@@ -1,0 +1,135 @@
+/* Seasonal art and palette for the homepage only. Base styles and controls are unchanged. */
+:root {
+  --frame: min(93.5vw, 1540px);
+  --text: #fff3dc;
+  --muted: #c8c0d7;
+  --gold: #ffd28b;
+  --line: #697088;
+  --gap: clamp(11px, .92vw, 16px);
+  --radius: clamp(10px, .94vw, 16px);
+}
+html { background: #070f1e; }
+body {
+  /* The photograph belongs to the page, not to the intro block. */
+  position: relative; isolation: isolate;
+  --scene-height: clamp(352px, 30vw, 520px);
+  --scene-image: url(assets/home/winter-star.webp);
+  --scene-size: auto clamp(329px, 27.1vw, 466px);
+  --scene-position: right -24px top;
+  --copy-shade: linear-gradient(90deg, #090f1d 0%, #091322 30%, #0a1322ec 39%, #0b1421a8 49%, #09132228 62%, transparent 76%);
+  --nav-shade: linear-gradient(180deg, #060d18b8, #060d1840 14%, transparent 33%);
+  background: radial-gradient(ellipse at 75% 37%, #10182aab, transparent 70%);
+}
+body::before, body::after {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+}
+body::before {
+  inset: 0 0 auto; height: var(--scene-height);
+  background:
+    var(--nav-shade), var(--copy-shade),
+    var(--scene-image) var(--scene-position) / var(--scene-size) no-repeat,
+    radial-gradient(ellipse at 62% 38%, #152942, #0a1626 70%);
+  mask-image: linear-gradient(to bottom, #000 0% 49%, #000e 60%, #0009 73%, #0003 84%, transparent 96%);
+}
+body::after {
+  inset: 0 auto auto 0;
+  width: clamp(27px, 3.5vw, 57px); height: clamp(73px, 10.1vw, 159px);
+  background: url(assets/home/winter-corner-left.webp) left top / 100% auto no-repeat;
+  mask-image: radial-gradient(ellipse 96% 87% at 0% 6%, #000 25%, transparent 97%);
+  opacity: .63;
+}
+footer { position: relative; border-top-color: #3a4155; }
+footer::before {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+  width: min(30vw, 330px); height: min(6.8vw, 70px); right: -3vw; bottom: 0;
+  background: url(assets/home/winter-floor.webp) bottom right / 100% 100% no-repeat;
+  mask-image: radial-gradient(ellipse 95% 100% at 100% 100%, #000 36%, transparent 100%);
+  opacity: .43;
+}
+.masthead {
+  min-height: clamp(54px, 3.75vw, 64px);
+  margin-bottom: 0; gap: clamp(24px, 3.9vw, 65px); padding: 0;
+}
+.brand { font-size: clamp(21px, 1.78vw, 29px); }
+.brand img { width: 1.33em; }
+.masthead::after {
+  left: 0; right: 0;
+  background: linear-gradient(90deg, #b2bad445 0%, #a5b1ca3b 54%, #a5b1ca22 95%, transparent);
+}
+.languages { color: #b6b5c8; }
+#quick-menu { background: #131e31; }
+.hero {
+  border: 0; border-radius: 0; background: none;
+  min-height: clamp(264px, 20.25vw, 350px);
+  padding: clamp(23px, 1.95vw, 34px) 0 clamp(20px, 2.2vw, 39px);
+}
+.hero::before, .hero::after { content: none; }
+.season {
+  display: inline-flex; gap: .85em; align-items: center;
+  font-size: clamp(11px, .94vw, 16px); font-weight: 625;
+  letter-spacing: .41em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: .67em;
+}
+.season img { width: 1.13em; height: auto; opacity: .95; }
+h1 { font-size: min(4.18vw, 70px); letter-spacing: -.025em; }
+.hero p { font-size: min(1.63vw, 27px); margin-top: .31em; letter-spacing: -.017em; }
+.pick { font-size: clamp(16px, 1.52vw, 26px); margin-top: 1.22em; padding-inline: 1.6em; }
+.featured { margin-top: min(1.43vw, 26px); }
+.others { margin-top: min(1.7vw, 33px); }
+h2 { font-size: min(2.34vw, 39px); padding-left: 0; }
+.grid { margin-top: min(.76vw, 16px); }
+.others .grid { margin-top: min(1.25vw, 23px); }
+.card, .row { background: linear-gradient(120deg, #151d30, #0c1323 64%, #13182a); }
+.card { --pad: min(1.8vw, 30px); padding-bottom: min(1.04vw, 20px); }
+.card picture { width: 100%; }
+.card img { aspect-ratio: 1.956; }
+.caption { margin-top: min(.53vw, 11px); margin-bottom: min(.87vw, 16px); }
+h3 { font-size: min(1.92vw, 34px); }
+.caption p { margin-top: .27em; font-size: clamp(13px, 1.17vw, 19px); }
+.play { font-size: clamp(15px, 1.24vw, 21px); min-height: max(40px, 2.08em); }
+.others h2 { font-size: min(2.05vw, 35px); }
+@media (hover: hover) {
+  .card:hover, .row:hover { background: #18243a; border-color: #efbf89; }
+  #quick-menu a:hover { background: #21304c; }
+}
+@media (max-width: 1060px) and (min-width: 761px) {
+  h2, .others h2 { font-size: 25px; }
+  .hero p { font-size: 1.85vw; }
+}
+@media (max-width: 760px) {
+  :root { --frame: min(93.7vw, 600px); --radius: 10px; }
+  body {
+    --scene-height: clamp(248px, 65vw, 399px);
+    --scene-image: url(assets/home/winter-star-mobile.webp);
+    --scene-size: auto clamp(228px, 57vw, 376px);
+    --scene-position: right -12px top;
+    --copy-shade: linear-gradient(90deg, #081321 0%, #0a1525 27%, #0a1525dd 40%, #0c152678 53%, #0c152612 74%, transparent 90%);
+    --nav-shade: linear-gradient(180deg, #060d18cc 0%, #060d187e 10%, transparent 27%);
+  }
+  body::before { mask-image: linear-gradient(to bottom, #000 0% 48%, #000d 64%, #0007 80%, #0002 91%, transparent 100%); }
+  .masthead { min-height: 48px; gap: clamp(18px, 5.4vw, 34px); }
+  .brand { font-size: clamp(16px, 4.05vw, 22px); }
+  .brand img { width: 1.22em; }
+  .hero { padding: clamp(16px, 4.25vw, 28px) 0 clamp(16px, 4.55vw, 28px); min-height: min(48vw, 282px); }
+  .season { font-size: clamp(8px, 1.9vw, 12px); letter-spacing: .25em; margin-bottom: .56em; }
+  h1 { font-size: min(6.6vw, 42px); }
+  .hero p { font-size: clamp(12px, 3vw, 18px); margin-top: .45em; }
+  .pick { font-size: clamp(14px, 3.2vw, 18px); margin-top: .76em; padding-inline: 1.32em; }
+  .featured { margin-top: min(4.2vw, 26px); }
+  .others { margin-top: min(4.1vw, 28px); }
+  .others h2 { font-size: clamp(20px, 5.15vw, 30px); }
+  .featured h2, .others h2 { padding-left: 0; }
+  .grid, .others .grid { margin-top: min(3.1vw, 19px); }
+  .card { padding-bottom: 0; grid-template-columns: 45.9% minmax(0, 1fr) auto; }
+  .card picture { height: 100%; }
+  .card img { object-position: center; min-height: min(20.3vw, 133px); }
+  footer::before { width: min(45vw, 280px); height: min(14vw, 55px); }
+  .caption { margin-top: 0; margin-bottom: 0; }
+  h3 { font-size: clamp(15px, 3.92vw, 24px); }
+  .caption p { font-size: clamp(12px, 2.9vw, 17px); margin-top: .57em; }
+  .play { min-height: 2.05em; font-size: clamp(14px, 3.25vw, 20px); }
+}
+@media (max-width: 365px) {
+  body { --scene-position: right -16px top; }
+  .card { grid-template-columns: 36% minmax(0, 1fr) auto; }
+}
